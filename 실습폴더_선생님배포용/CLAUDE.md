@@ -9,14 +9,18 @@
 ## 2. 원본 파일 보존
 - `실습1_`, `실습2_`, `실습3_`으로 시작하는 **원본 파일은 절대 덮어쓰지 말고**, 항상 새 파일명(예: `결과_...`)으로 저장합니다.
 
-## 3. 한글(`.hwpx`) 양식 수정 원칙 (가장 중요)
+## 3. 파이썬(Python) 환경 자동 점검 및 설치 원칙
+- 사용자가 파이썬 점검·설치를 요청하거나 `.hwpx`/`.xlsx` 작업에 파이썬이 필요할 때 먼저 `python --version`, `py --version`, 또는 Windows 기본 설치 경로(`%LOCALAPPDATA%\Programs\Python\Python3*\python.exe`)에서 파이썬 존재 여부를 확인합니다.
+- 파이썬이 없으면 Windows에서는 `winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements` (macOS는 `brew install python`)로 설치한 뒤 `pip install openpyxl`까지 자동으로 마칩니다.
+- 설치 직후 현재 세션의 `PATH`가 아직 갱신되지 않았더라도 `%LOCALAPPDATA%\Programs\Python\Python3*\python.exe` 전체 경로를 찾아 바로 실행해 사용자가 앱을 재시작하지 않고도 작업을 이어갈 수 있게 합니다.
+
+## 4. 한글(`.hwpx`) 양식 수정 원칙 (가장 중요)
 - `.hwpx` 파일은 표준 ZIP + XML(`Contents/section0.xml`) 구조입니다.
 - 기존 `.hwpx` 양식의 **학교 로고(`BinData/`), 교훈, 상단 헤더, 표 테두리, 글꼴·문단 스타일(`Contents/header.xml`), 하단 학교장·공익제보센터 영역은 그대로 유지**하면서 본문과 표 안의 텍스트(`<hp:t>`)만 교체합니다.
 - 새 `.hwpx`를 압축 저장할 때는 반드시 **`mimetype` 파일을 첫 번째 항목으로 무압축(`ZIP_STORED`)** 저장하고, 나머지 파일은 `ZIP_DEFLATED`로 저장해 한컴오피스(한글)에서 오류 없이 열리게 합니다.
 - `Preview/PrvText.txt`도 변경된 본문 요약으로 함께 갱신합니다.
-- PC에 Python이 설치되어 있지 않으면 PowerShell의 .NET `System.IO.Compression`으로 동일하게 처리합니다.
 
-## 4. 데이터 처리 및 보고서 제작 기준
-- 엑셀(`.xlsx`) 작업 시 PC에 Python 또는 `openpyxl`이 없다면 무리하게 설치하지 말고, 같은 폴더의 `.csv` 파일을 직접 읽어 처리한 뒤 새 `.csv`(엑셀 호환 UTF-8 BOM)와 HTML 리포트로 저장합니다.
+## 5. 데이터 처리 및 보고서 제작 기준
+- 엑셀(`.xlsx`) 작업은 설치된 파이썬과 `openpyxl`을 사용해 정리된 다중 시트 `.xlsx`와 A4 인쇄 대응 단일 HTML 리포트를 함께 생성합니다. (학교 보안망 등으로 파이썬 설치가 막힌 환경에서만 같은 폴더의 `.csv`를 직접 처리합니다.)
 - 보고서·활동지 HTML 파일은 **외부 인터넷이나 CDN 없이도** 브라우저에서 바로 열리고 A4 인쇄(`@media print`)가 깔끔하게 되도록 단일 HTML 파일로 작성합니다.
 - 생활기록부(세특·행발) 초안 작성 시 교외 대회 수상, 학원(사교육) 언급, 공인어학시험 점수 등 나이스 기재 유의 사항이 메모에 섞여 있으면 본문에서 순화·제외하고 별도 점검 목록으로 표시합니다.

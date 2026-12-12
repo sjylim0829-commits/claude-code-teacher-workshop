@@ -323,6 +323,10 @@
         </div>
       </div>
 
+      <div class="callout safe" style="margin-top:14px;">
+        <strong>마무리 3단계 — 클로드 코드로 파이썬(Python) 자동 설치:</strong> 폴더를 연 뒤 아래 <strong>4장 [프롬프트 0]</strong>을 붙여넣으면 한글(<code>.hwpx</code>)과 엑셀(<code>.xlsx</code>) 작업에 필요한 파이썬과 <code>openpyxl</code>을 클로드 코드가 자동으로 설치합니다. (연수 시작 시 함께 진행합니다.)
+      </div>
+
       <h3>자주 생기는 오류 3초 해결</h3>
       <table>
         <thead>
@@ -336,6 +340,10 @@
           <tr>
             <td><strong><code>Code</code> 탭이 안 보이거나 업그레이드 표시</strong></td>
             <td>유료 결제된 이메일로 로그인했는지 확인하고, 앱을 최신 버전으로 업데이트합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>파이썬 설치 직후 <code>python</code>을 못 찾을 때</strong></td>
+            <td>클로드 코드에 <code>"방금 설치한 파이썬 전체 경로를 찾아서 실행해줘"</code>라고 말하거나 Claude Desktop을 한 번 재실행하면 바로 해결됩니다.</td>
           </tr>
           <tr>
             <td><strong>학교 보안망/방화벽으로 설치가 막힐 때</strong></td>
@@ -388,6 +396,18 @@
     <section id="prompts" class="section page-break">
       <div class="section-tag">PROMPT KIT</div>
       <h2>4. 연수 당일 바로 복사해 쓰는 문서 작업 프롬프트</h2>
+
+      <h3>Part 0 [첫 명령] 클로드 코드로 파이썬(Python) &amp; 엑셀 도구 자동 설치</h3>
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-title">프롬프트 0 · 파이썬(Python) + openpyxl 자동 점검 · 설치</span>
+          <button type="button" class="copy-btn no-print" data-copy="p0">프롬프트 복사</button>
+        </div>
+        <pre id="p0" class="prompt-body">내 컴퓨터에 파이썬(Python)과 엑셀 처리용 openpyxl 패키지가 설치되어 있는지 먼저 확인해줘.
+1. 이미 설치되어 있으면 파이썬 버전과 openpyxl 정상 작동 여부만 간단히 알려줘.
+2. 파이썬이 없으면 Windows는 winget(사용자 범위 --scope user 우선), macOS는 Homebrew로 파이썬 3을 자동 설치해줘.
+3. 이어서 openpyxl 패키지를 설치하고, 설치 직후 현재 창에서 PATH가 아직 안 잡혀 있더라도 설치된 python 실행 파일의 전체 경로를 찾아 버전과 openpyxl import 테스트까지 통과했는지 확인해서 한국어로 쉽게 알려줘.</pre>
+      </div>
 
       <h3>Part 1 [체험 ①] 우리 학교 한글(<code>.hwpx</code>) 가정통신문 양식 수정</h3>
       <div class="prompt-card">
