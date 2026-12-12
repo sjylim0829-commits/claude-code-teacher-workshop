@@ -6,10 +6,12 @@
 
 ---
 
-## 🌐 온라인 연수 슬라이드 & 자료 배포
+## 🌐 온라인 연수 슬라이드 & 자료 배포 (GitHub Pages)
 
-- **발표용 인터랙티브 슬라이드**: `index.html` (상단 **`자료 받기 (D)`** 버튼으로 선생님들이 슬라이드에서 바로 실습 ZIP·설치 가이드·개별 샘플 파일을 내려받을 수 있습니다.)
-- **선생님용 웹 핸드아웃 (복붙·A4 인쇄)**: `practice_guide.html`
+- **발표용 인터랙티브 슬라이드**: https://sjylim0829-commits.github.io/claude-code-teacher-workshop/
+  - 상단 **`자료 받기 (D)`** 버튼 또는 표지·3번·16번 슬라이드에서 선생님들이 바로 실습 ZIP·설치 가이드·개별 샘플 파일을 내려받을 수 있습니다.
+- **선생님용 웹 핸드아웃 (복붙·A4 인쇄)**: https://sjylim0829-commits.github.io/claude-code-teacher-workshop/practice_guide.html
+- **실습 패키지 직접 다운로드 (ZIP)**: https://sjylim0829-commits.github.io/claude-code-teacher-workshop/실습폴더_선생님배포용.zip
 
 ---
 
