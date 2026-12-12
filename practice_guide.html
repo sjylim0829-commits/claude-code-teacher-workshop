@@ -395,7 +395,10 @@
     <!-- Section 4: Copy-paste Prompts -->
     <section id="prompts" class="section page-break">
       <div class="section-tag">PROMPT KIT</div>
-      <h2>4. 연수 당일 바로 복사해 쓰는 문서 작업 프롬프트</h2>
+      <h2>4. 연수 당일 바로 복사해 쓰는 최소 프롬프트 (1~2문장)</h2>
+      <p style="margin:0 0 12px;font-size:14px;color:var(--ink-2);">
+        길고 복잡하게 쓰지 않으셔도 됩니다. 동료에게 말하듯 짧게 지시해도 폴더 속 <code>CLAUDE.md</code>가 한글 양식 유지·원본 보존·인쇄 서식 같은 세부 규칙을 자동으로 챙겨 줍니다.
+      </p>
 
       <h3>Part 0 [첫 명령] 클로드 코드로 파이썬(Python) &amp; 엑셀 도구 자동 설치</h3>
       <div class="prompt-card">
@@ -403,10 +406,7 @@
           <span class="prompt-title">프롬프트 0 · 파이썬(Python) + openpyxl 자동 점검 · 설치</span>
           <button type="button" class="copy-btn no-print" data-copy="p0">프롬프트 복사</button>
         </div>
-        <pre id="p0" class="prompt-body">내 컴퓨터에 파이썬(Python)과 엑셀 처리용 openpyxl 패키지가 설치되어 있는지 먼저 확인해줘.
-1. 이미 설치되어 있으면 파이썬 버전과 openpyxl 정상 작동 여부만 간단히 알려줘.
-2. 파이썬이 없으면 Windows는 winget(사용자 범위 --scope user 우선), macOS는 Homebrew로 파이썬 3을 자동 설치해줘.
-3. 이어서 openpyxl 패키지를 설치하고, 설치 직후 현재 창에서 PATH가 아직 안 잡혀 있더라도 설치된 python 실행 파일의 전체 경로를 찾아 버전과 openpyxl import 테스트까지 통과했는지 확인해서 한국어로 쉽게 알려줘.</pre>
+        <pre id="p0" class="prompt-body">내 컴퓨터에 파이썬이랑 엑셀 작업용 openpyxl이 깔려 있는지 확인하고, 없으면 자동으로 설치해서 잘 작동하는지 확인해줘.</pre>
       </div>
 
       <h3>Part 1 [체험 ①] 우리 학교 한글(<code>.hwpx</code>) 가정통신문 양식 수정</h3>
@@ -415,14 +415,7 @@
           <span class="prompt-title">프롬프트 1-A · 영서중 공식 가정통신문(.hwpx) 내용 갈아끼우기</span>
           <button type="button" class="copy-btn no-print" data-copy="p1a">프롬프트 복사</button>
         </div>
-        <pre id="p1a" class="prompt-body">이 폴더의 '실습1_영서중_가정통신문_양식.hwpx'를 바탕 양식으로 삼고, '실습1_교무회의_거친메모.txt' 내용을 반영해서 새 한글 파일 '결과_현장체험학습_가정통신문.hwpx'를 만들어줘. 원본 파일은 절대 수정하지 마.
-
-조건:
-1. 기존 영서중 공식 양식의 상단(교훈, 영서 통신, 학교 교표 로고, 청렴 마크, 학교 주소)과 표 서식, 하단(영서중학교장, 서울특별시교육청 공익제보센터)은 그대로 유지해줘.
-2. 제목을 '2026학년도 2학년 현장체험학습 안내'로 바꾸고, 상단 담당 부서를 '2학년부'로 수정해줘.
-3. 본문 인사말과 3개 표의 내용을 '실습1_교무회의_거친메모.txt'에 있는 일시·집합시간·장소(국립과천과학관·서울대공원)·참가비 전액 무료 강조·중식/대체식 및 알레르기 안내·준비물·우천 시 계획·신청 마감(10월 14일)·문의처(2학년부)로 알차게 채워줘.
-4. 하단 날짜는 '2026. 10. 8.'로 바꾸고, 기존 삼성드림클래스 관련 문구와 외부 링크는 하나도 남지 않게 깨끗이 정리해줘.
-5. 한컴오피스(한글)에서 오류 없이 바로 열리도록 mimetype은 무압축 첫 항목으로 저장하고, Preview/PrvText.txt도 새 내용으로 갱신해줘.</pre>
+        <pre id="p1a" class="prompt-body">'실습1_영서중_가정통신문_양식.hwpx'의 학교 양식은 그대로 두고, '실습1_교무회의_거친메모.txt' 내용으로 2학년 현장체험학습 가정통신문을 만들어 '결과_현장체험학습_가정통신문.hwpx'로 저장해줘.</pre>
       </div>
 
       <div class="prompt-card">
@@ -430,7 +423,7 @@
           <span class="prompt-title">프롬프트 1-B · 티키타카 수정 (1쪽 분량 압축 &amp; 핵심 문구 강조)</span>
           <button type="button" class="copy-btn no-print" data-copy="p1b">프롬프트 복사</button>
         </div>
-        <pre id="p1b" class="prompt-body">방금 만든 '결과_현장체험학습_가정통신문.hwpx'에서 '참가비 전액 무료(학부모 부담금 0원)' 문구와 '10월 14일(수) 마감' 날짜가 학부모님 눈에 더 잘 띄게 강조 표현으로 다듬고, 전체가 A4 1쪽 안에 깔끔히 들어가도록 문장 길이를 조금 더 간결하게 줄여서 '결과_현장체험학습_가정통신문_v2.hwpx'로 저장해줘.</pre>
+        <pre id="p1b" class="prompt-body">'결과_현장체험학습_가정통신문.hwpx'에서 참가비 무료랑 신청 마감일만 더 잘 보이게 강조하고, A4 1쪽에 딱 맞게 줄여서 새 파일로 저장해줘.</pre>
       </div>
 
       <h3>Part 2 [체험 ②] 성적·설문 엑셀 → 보고서 자동화 (새 세션 또는 <code>/clear</code> 후 실행)</h3>
@@ -439,41 +432,24 @@
           <span class="prompt-title">프롬프트 2-A · 수행평가 원자료 자동 정리 + A4 분석 보고서 (기본)</span>
           <button type="button" class="copy-btn no-print" data-copy="p2a">프롬프트 복사</button>
         </div>
-        <pre id="p2a" class="prompt-body">이 폴더의 '실습2_수행평가_설문원자료.xlsx' (만약 엑셀 읽기 도구가 없으면 같은 내용의 '실습2_수행평가_설문원자료.csv') 파일을 분석해서 아래 작업을 해줘. 원본 파일은 절대 건드리지 마.
-
-1. 데이터 정제:
-   - 학급 표기 오타(예: '2-1', '2반')를 '2학년 1반', '2학년 2반', '2학년 3반'으로 통일해줘.
-   - 점수 칸의 '35점', '28점' 같은 글자는 숫자로 바꾸고, 빈칸이나 '미제출', '결시'는 0점으로 계산하되 비고에 '재응시/미제출 확인 필요'로 표시해줘.
-2. 성적 산출:
-   - 총점(100점 만점)과 등급(90 이상 A, 80 이상 B, 70 이상 C, 70 미만 D)을 계산해줘.
-   - 정리된 전체 명단과 반별 통계를 새 파일('결과_수행평가_정리완료.xlsx' 또는 파이썬이 없으면 '결과_수행평가_정리완료.csv')로 저장해줘.
-3. 보고서 생성:
-   - 교장선생님 보고 및 교과 협의회용 단일 HTML 리포트('결과_수행평가_분석리포트.html')를 만들어줘.
-   - 핵심 요약 카드, 반별 평균 비교 막대그래프, 등급 분포 차트, 재응시 대상자 명단, 주관식 건의사항 핵심 주제 3가지 요약을 넣고 A4 인쇄(Ctrl+P)에 깔끔히 맞춰줘.</pre>
+        <pre id="p2a" class="prompt-body">'실습2_수행평가_설문원자료.xlsx'의 오타와 빈칸을 정리해서 총점·등급과 반별 통계를 새 엑셀 파일로 저장하고, 주관식 건의사항 요약과 그래프가 들어간 보고서(결과_수행평가_분석리포트.html)도 만들어줘.</pre>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">프롬프트 2-B · 초안전 CSV 전용 (Python 없는 학교 PC에서 오류 날 때)</span>
+          <span class="prompt-title">프롬프트 2-B · 파이썬 설치가 막힌 PC용 (CSV 버전)</span>
           <button type="button" class="copy-btn no-print" data-copy="p2b">프롬프트 복사</button>
         </div>
-        <pre id="p2b" class="prompt-body">파이썬이나 외부 프로그램 설치 없이, 이 폴더의 '실습2_수행평가_설문원자료.csv' 파일을 직접 읽어서 아래 두 파일을 새로 만들어줘. (원본은 유지)
-
-1. '결과_수행평가_정리완료.csv' (엑셀에서 한글 안 깨지게 UTF-8 BOM): 학급 표기 통일, '35점'→35 정제, 빈칸/미제출/결시→0점 및 비고 표시, 총점·등급(A/B/C/D) 열 추가.
-2. '결과_수행평가_분석리포트.html' (단일 HTML, 외부 CDN 없음): 반별 평균 막대그래프, 등급 분포, 재응시 대상자 명단, 주관식 건의사항 3가지 주제 요약, A4 인쇄 대응.</pre>
+        <pre id="p2b" class="prompt-body">파이썬 없이 '실습2_수행평가_설문원자료.csv'를 읽어서 오타·빈칸 정리와 총점·등급을 새 CSV로 저장하고, 그래프와 주관식 요약이 들어간 보고서(결과_수행평가_분석리포트.html)를 만들어줘.</pre>
       </div>
 
-      <h3>Part 3 [시연 ③ &amp; 교무실 실전] 다중 행정 문서 · 세특 점검 · 응용</h3>
+      <h3>Part 3 [시연 ③] 다중 행정 문서 · 세특 점검 · GitHub 웹 배포</h3>
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">프롬프트 3-A · 회의 메모 1개 → 공문 기안문 · e알리미 문자 · 다국어 안내문 동시 생성</span>
+          <span class="prompt-title">프롬프트 3-A · 공문 기안문 · e알리미 문자 · 다국어 안내문 동시 생성</span>
           <button type="button" class="copy-btn no-print" data-copy="p3a">프롬프트 복사</button>
         </div>
-        <pre id="p3a" class="prompt-body">이 폴더의 '실습1_교무회의_거친메모.txt'를 읽고, 메모 속 빠진 내용이 없도록 반영해서 아래 3개 문서를 각각 별도 파일로 한꺼번에 만들어줘.
-
-1. '결과_공문기안문_초안.md': 내부 결재용 공문 기안문 초안(제목, 추진 목적, 세부 일정 표, 출발 전날 사전 안전교육 1시간 계획, 미참여 학생 도서관 지도 계획, 전세버스 계약·보험·음주측정 점검 사항 포함).
-2. '결과_학부모문자_e알리미.txt': e알리미·문자로 바로 복사해 보낼 수 있는 핵심 요약 안내문(날짜·시간·참가비 무료·대체식·회신 마감일 위주, 350자 이내).
-3. '결과_다국어_가정통신문.html': 다문화 가정 학부모님이 읽기 쉽도록 핵심 일정·무료 안내·준비물·회신 마감일을 한국어-영어-베트남어로 병기한 A4 인쇄용 안내문.</pre>
+        <pre id="p3a" class="prompt-body">'실습1_교무회의_거친메모.txt' 내용으로 ① 결재용 공문 기안문, ② e알리미용 짧은 안내 문자, ③ 다문화 가정용 한·영·베트남어 안내문 3가지를 각각 새 파일로 만들어줘.</pre>
       </div>
 
       <div class="prompt-card">
@@ -481,12 +457,23 @@
           <span class="prompt-title">프롬프트 3-B · 학생 관찰 메모 → 세특·행발 초안 + 나이스 기재 유의어 점검표</span>
           <button type="button" class="copy-btn no-print" data-copy="p3b">프롬프트 복사</button>
         </div>
-        <pre id="p3b" class="prompt-body">이 폴더의 '실습3_학생관찰메모.csv'를 읽고, 모든 학생(10명)에 대해 단일 HTML 점검 리포트('결과_세특초안_및_점검표.html')와 복사용 마크다운('결과_세특초안.md')을 만들어줘.
+        <pre id="p3b" class="prompt-body">'실습3_학생관찰메모.csv'를 읽고 학생별 나이스 세특·행발 초안을 만들어줘. 기재 유의어가 있으면 순화해서 따로 표시하고, 바이트 수와 복사 버튼이 있는 웹 점검표로 저장해줘.</pre>
+      </div>
 
-조건:
-1. 나이스(NEIS) 생활기록부 스타일(명사형 종결어미 '~함.', 활동 과정·성장 중심)로 학생별 350~450바이트 분량의 초안을 작성해줘.
-2. 메모 안에 기재 금지·유의 사항(교외 대회 수상, 학원/사교육 언급, 공인어학시험 점수 등)이 있으면 초안 본문에서는 삭제하거나 학교 내 정규 교육활동 중심으로 순화하고, 별도 [기재 유의어 경고] 칸에 원문과 사유를 빨간 배지로 표시해줘.
-3. 각 초안마다 한글 글자 수와 예상 바이트 수(한글 3바이트 기준)를 표시하고, 학생별 [초안 복사] 버튼을 달아줘.</pre>
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-title">프롬프트 3-C · GitHub 계정 연동 (최초 1회)</span>
+          <button type="button" class="copy-btn no-print" data-copy="pGh1">프롬프트 복사</button>
+        </div>
+        <pre id="pGh1" class="prompt-body">내 GitHub 계정이 연결되어 있는지 확인하고, 안 되어 있으면 필요한 도구 설치랑 브라우저 로그인까지 도와줘.</pre>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="prompt-title">프롬프트 3-D · 만든 HTML 파일 → GitHub Pages 무료 웹페이지 배포</span>
+          <button type="button" class="copy-btn no-print" data-copy="pGh2">프롬프트 복사</button>
+        </div>
+        <pre id="pGh2" class="prompt-body">방금 만든 '결과_다국어_가정통신문.html'을 내 GitHub에 새 공개 저장소로 올리고, 누구나 링크로 바로 볼 수 있게 웹페이지(GitHub Pages) 주소를 만들어줘.</pre>
       </div>
 
       <div class="prompt-card">
@@ -494,7 +481,7 @@
           <span class="prompt-title">응용 · 수행평가 활동지 + 채점 기준표(루브릭) A4 인쇄 세트</span>
           <button type="button" class="copy-btn no-print" data-copy="pBonus1">프롬프트 복사</button>
         </div>
-        <pre id="pBonus1" class="prompt-body">[중학교 2학년 국어 '매체 비평 글쓰기'] 수행평가용 ① 상/중/하 4개 평가 요소가 담긴 교사용 채점 기준표(루브릭)와 ② 학생이 바로 인쇄해서 작성할 수 있는 A4 1장 분량 활동지를 하나의 파일('결과_수행평가_활동지_루브릭.html')로 만들어줘. 인쇄 시 루브릭과 활동지가 각각 1쪽씩 깔끔하게 나뉘게 해줘.</pre>
+        <pre id="pBonus1" class="prompt-body">중학교 2학년 국어 '매체 비평 글쓰기' 수행평가 채점 기준표와 A4 활동지를 인쇄용 웹 문서로 만들어줘.</pre>
       </div>
 
       <div class="prompt-card">
@@ -502,7 +489,7 @@
           <span class="prompt-title">응용 · 내 교과·부서에 맞게 CLAUDE.md 커스터마이징하기</span>
           <button type="button" class="copy-btn no-print" data-copy="pBonus2">프롬프트 복사</button>
         </div>
-        <pre id="pBonus2" class="prompt-body">이 폴더의 'CLAUDE.md'를 내 업무에 맞게 수정해줘. 나는 [영서중학교 / 수학] 교사이고, [2학년 담임과 연구부 업무]를 맡고 있어. 가정통신문 인사말은 따뜻하고 간결한 어조를 선호하고, 수업 활동지는 표와 단계별 질문 구성을 선호해. 기존 한글(.hwpx) 양식 유지 규칙과 원본 보존 규칙은 그대로 유지해줘.</pre>
+        <pre id="pBonus2" class="prompt-body">나는 영서중 수학 교사고 2학년 담임이야. 'CLAUDE.md'를 내 업무 스타일에 맞게 고쳐줘.</pre>
       </div>
     </section>
   </main>
