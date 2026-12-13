@@ -1,0 +1,32 @@
+/* theme: claude-editorial — 따뜻한 교무실 에디토리얼 (Claude Terracotta, WCAG AA) */
+:root{
+  --bg:#faf7f2;
+  --bg-soft:#f2ece1;
+  --surface:#ffffff;
+  --surface-2:#f4efe6;
+  --border:rgba(27,25,23,.11);
+  --border-strong:rgba(27,25,23,.22);
+  --text-1:#1b1917;
+  --text-2:#4a4640;
+  --text-3:#6b655c;
+  --accent:#b84a27;      /* warm terracotta — 5.2:1 vs white, 4.9:1 vs #faf7f2 */
+  --accent-ink:#ffffff;
+  --accent-2:#235789;
+  --accent-3:#9a5b13;
+  --good:#1f6e4a;
+  --warn:#9a5b13;
+  --bad:#b42318;
+  --grad:linear-gradient(135deg,#b84a27,#8f3519 60%,#5c2614);
+  --grad-soft:linear-gradient(135deg,#fbf0ea,#f4efe6);
+  --radius:14px;
+  --radius-sm:9px;
+  --radius-lg:20px;
+  --shadow:0 2px 6px rgba(27,25,23,.05), 0 10px 26px rgba(27,25,23,.06);
+  --shadow-lg:0 20px 54px rgba(27,25,23,.12), 0 4px 14px rgba(27,25,23,.05);
+  --font-sans:'Pretendard Variable','Pretendard','SUIT','Inter','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --font-serif:'Noto Serif KR','Georgia',serif;
+  --font-display:'Pretendard Variable','Pretendard','SUIT','Inter','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --font-mono:'JetBrains Mono','D2Coding','Cascadia Code','Consolas',monospace;
+  --letter-tight:-.03em;
+  --letter-normal:-.01em;
+}

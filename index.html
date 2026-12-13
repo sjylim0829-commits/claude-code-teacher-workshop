@@ -1,1028 +1,750 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko"
+      data-theme="claude-editorial"
+      data-themes="claude-editorial,corporate-clean,japanese-minimal,minimal-white,tokyo-night"
+      data-theme-base="./assets/html-ppt/themes/">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Claude Code 교사 문서·한글 업무 활용 1시간 연수</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23C45A36'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #F7F4EE;
-      --surface: #FFFFFF;
-      --surface-subtle: #EFEAE0;
-      --ink: #1A1917;
-      --ink-2: #4A4742;
-      --ink-3: #6B665E;
-      --line: #DFD8CB;
-      --line-strong: #C6BCAC;
-      --accent: #C45A36;
-      --accent-hover: #A64726;
-      --accent-soft: #F9EBE4;
-      --accent-border: #EABCA9;
-      --safe: #216847;
-      --safe-soft: #E6F4EC;
-      --danger: #B42318;
-      --danger-soft: #FCEAE8;
-      --warn: #9A5B13;
-      --warn-soft: #FDF3E3;
-      --code-bg: #1E1C19;
-      --code-ink: #F4F1EA;
-      --code-muted: #A9A296;
-      --font-sans: 'Pretendard Variable', 'Pretendard', 'SUIT', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-      --font-mono: 'JetBrains Mono', 'D2Coding', 'Cascadia Code', 'Consolas', monospace;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
-      --shadow-sm: 0 1px 2px rgba(26, 25, 23, 0.06);
-      --shadow-md: 0 8px 24px rgba(26, 25, 23, 0.08);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html, body {
-      margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
-      background: var(--bg); color: var(--ink); font-family: var(--font-sans);
-      word-break: keep-all; -webkit-font-smoothing: antialiased;
-    }
-
-    button, input, textarea { font-family: inherit; }
-
-    code {
-      font-family: var(--font-mono); font-size: 0.88em;
-      background: var(--surface-subtle); border: 1px solid var(--line);
-      padding: 1px 5px; border-radius: 4px; color: var(--ink);
-    }
-    pre code { background: none; border: none; padding: 0; color: inherit; }
-
-    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    /* Shell */
-    .app-shell {
-      display: grid; grid-template-rows: 52px 1fr 48px;
-      height: 100dvh; width: 100vw; position: relative;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; background: var(--surface); border-bottom: 1px solid var(--line);
-      z-index: 20; gap: 16px;
-    }
-    .brand-area { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand-mark {
-      width: 24px; height: 24px; border-radius: 6px; background: var(--accent); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 13px; flex-shrink: 0; letter-spacing: -0.02em;
-    }
-    .brand-title { font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .section-pill {
-      font-size: 12px; font-weight: 600; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid var(--accent-border);
-      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
-    }
-    .topbar-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    .timer-widget {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface-subtle); border: 1px solid var(--line);
-      border-radius: var(--radius-sm); padding: 4px 10px;
-      font-size: 12px; font-variant-numeric: tabular-nums;
-    }
-    .timer-time { font-family: var(--font-mono); font-weight: 700; color: var(--ink); font-size: 13px; }
-    .timer-time.over-50 { color: var(--accent); }
-    .timer-time.over-60 { color: var(--danger); }
-
-    .mini-link-btn {
-      background: none; border: none; color: var(--ink-2);
-      font-size: 12px; font-weight: 600; cursor: pointer; padding: 2px 4px; border-radius: 4px;
-    }
-    .mini-link-btn:hover { background: var(--line); color: var(--ink); }
-
-    .ctrl-btn {
-      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px;
-      border-radius: var(--radius-sm); border: 1px solid var(--line-strong);
-      background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 600;
-      cursor: pointer; transition: background 150ms ease, border-color 150ms ease;
-      font-variant-numeric: tabular-nums; text-decoration: none;
-    }
-    .ctrl-btn:hover { background: var(--surface-subtle); }
-    .ctrl-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .ctrl-btn.primary:hover { background: #33302C; }
-    .ctrl-btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .ctrl-btn.accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .ctrl-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    /* Stage */
-    .stage-wrap {
-      position: relative; overflow: hidden;
-      display: flex; align-items: stretch; justify-content: center;
-      padding: 18px 32px;
-    }
-    .slide {
-      display: none; width: 100%; max-width: 1180px; height: 100%;
-      flex-direction: column; justify-content: center; overflow-y: auto; padding: 4px 2px;
-    }
-    .slide.active { display: flex; animation: slideFade 180ms ease-out; }
-    @keyframes slideFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    @media (prefers-reduced-motion: reduce) { .slide.active { animation: none; } }
-
-    .slide-kicker {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
-      color: var(--accent); margin-bottom: 6px; font-variant-numeric: tabular-nums;
-    }
-    .slide-kicker .time-tag { color: var(--ink-3); font-weight: 600; padding-left: 10px; border-left: 1px solid var(--line-strong); }
-    .slide-title { font-size: clamp(23px, 2.6vw, 33px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; margin: 0 0 8px; color: var(--ink); }
-    .slide-lead { font-size: clamp(14px, 1.25vw, 16.5px); line-height: 1.55; color: var(--ink-2); margin: 0 0 16px; max-width: 76ch; }
-
-    /* Surfaces & Grids */
-    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
-    .panel-subtle { background: var(--surface-subtle); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .split-60-40 { display: grid; grid-template-columns: 1.32fr 0.92fr; gap: 22px; align-items: start; }
-    .split-45-55 { display: grid; grid-template-columns: 0.92fr 1.15fr; gap: 20px; align-items: start; }
-
-    /* Cover */
-    .cover-grid { display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 34px; align-items: center; height: 100%; }
-    .cover-eyebrow {
-      display: inline-block; font-size: 13px; font-weight: 700;
-      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 16px;
-    }
-    .cover-h1 { font-size: clamp(30px, 3.8vw, 46px); font-weight: 800; line-height: 1.18; letter-spacing: -0.03em; margin: 0 0 16px; color: var(--ink); }
-    .cover-h1 .accent { color: var(--accent); }
-    .cover-desc { font-size: 16.5px; line-height: 1.6; color: var(--ink-2); margin: 0 0 22px; max-width: 48ch; }
-    .cover-meta { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); }
-    .cover-meta strong { color: var(--ink); }
-
-    .roadmap-rail { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-sm); }
-    .roadmap-rail h3 { font-size: 12.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; margin: 0 0 12px; }
-    .rail-item { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
-    .rail-item:first-of-type { border-top: none; padding-top: 2px; }
-    .rail-item:last-of-type { padding-bottom: 2px; }
-    .rail-time { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent); padding-top: 2px; }
-    .rail-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-    .rail-sub { font-size: 12.5px; color: var(--ink-3); line-height: 1.4; }
-
-    /* Tables */
-    .data-table {
-      width: 100%; border-collapse: collapse; background: var(--surface);
-      border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden;
-      font-size: 13.5px; font-variant-numeric: tabular-nums;
-    }
-    .data-table th { text-align: left; background: var(--surface-subtle); color: var(--ink-2); font-weight: 700; font-size: 12.5px; padding: 9px 13px; border-bottom: 1px solid var(--line); }
-    .data-table td { padding: 9px 13px; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.45; vertical-align: top; }
-    .data-table tr:last-child td { border-bottom: none; }
-    .cell-err { background: var(--danger-soft); color: var(--danger); font-weight: 700; }
-    .cell-warn { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
-
-    /* Prompt Boxes */
-    .prompt-box { background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius-md); overflow: hidden; border: 1px solid #34302A; }
-    .prompt-head { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: #282521; border-bottom: 1px solid #38342E; gap: 10px; }
-    .prompt-label { font-family: var(--font-mono); font-size: 12px; color: var(--code-muted); font-weight: 600; }
-    .copy-btn {
-      display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff;
-      border: none; border-radius: 6px; padding: 5px 11px; font-size: 12px; font-weight: 700;
-      cursor: pointer; transition: background 150ms ease; flex-shrink: 0;
-    }
-    .copy-btn:hover { background: var(--accent-hover); }
-    .copy-btn.copied { background: var(--safe); }
-    .prompt-body {
-      padding: 16px 18px; margin: 0; font-family: var(--font-sans);
-      font-size: 14.5px; line-height: 1.65; white-space: pre-wrap; color: var(--code-ink);
-      max-height: 315px; overflow-y: auto; user-select: text;
-    }
-    .prompt-body.mono { font-family: var(--font-mono); font-size: 12.2px; }
-
-    /* Tabs */
-    .tab-bar { display: inline-flex; background: var(--surface-subtle); border: 1px solid var(--line); padding: 3px; border-radius: 8px; gap: 4px; margin-bottom: 10px; }
-    .tab-btn { border: none; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 6px; cursor: pointer; }
-    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-
-    /* Lists & Callouts */
-    .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .step-list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-    .step-num {
-      width: 24px; height: 24px; border-radius: 999px; background: var(--surface-subtle);
-      border: 1px solid var(--line-strong); color: var(--ink); font-weight: 800; font-size: 12px;
-      display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; margin-top: 1px;
-    }
-    .step-list strong { color: var(--ink); }
-
-    .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
-    .callout.safe { border-left-color: var(--safe); background: var(--safe-soft); }
-
-    /* Buttons */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .action-btn {
-      height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line-strong);
-      background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 700;
-      cursor: pointer; transition: background 140ms ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
-    }
-    .action-btn:hover { background: var(--surface-subtle); }
-    .action-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .action-btn.primary:hover { background: var(--accent-hover); }
-
-    .dl-small-btn {
-      flex-shrink: 0; display: inline-flex; align-items: center; height: 28px; padding: 0 10px;
-      border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface);
-      color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
-    }
-    .dl-small-btn:hover { background: var(--surface-subtle); }
-    .dl-small-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .dl-small-btn.primary:hover { background: var(--accent-hover); }
-
-    /* Slide 3 Desktop Mock */
-    .desktop-mock { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
-    .desktop-chrome { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; background: var(--surface-subtle); border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--ink-2); }
-    .chrome-tabs { display: flex; gap: 6px; }
-    .chrome-tab { padding: 4px 10px; border-radius: 6px; font-size: 12px; color: var(--ink-3); }
-    .chrome-tab.active { background: var(--accent); color: #fff; }
-    .desktop-body { padding: 15px; display: flex; flex-direction: column; gap: 11px; }
-    .mock-prompt-box { border: 1px solid var(--line-strong); border-radius: 8px; padding: 12px; background: var(--bg); }
-    .mock-prompt-placeholder { font-size: 13px; color: var(--ink-3); margin-bottom: 10px; }
-    .mock-control-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-    .folder-chip { font-family: var(--font-mono); font-size: 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--line-strong); padding: 4px 9px; border-radius: 6px; color: var(--ink); }
-
-    /* Slide 4 Template Preview Frame */
-    .hwpx-preview-frame {
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-      padding: 10px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; align-items: center;
-    }
-    .hwpx-preview-img {
-      max-height: 360px; width: auto; max-width: 100%;
-      border: 1px solid var(--line); border-radius: 4px; display: block;
-    }
-    .hwpx-preview-cap {
-      font-size: 12px; color: var(--ink-3); margin-top: 8px; text-align: center;
-    }
-
-    /* Slide 6 Before/After Newsletter Preview */
-    .diff-doc {
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .diff-doc-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 8px; border-bottom: 2px solid var(--ink);
-      font-size: 12.5px; font-weight: 700;
-    }
-    .diff-doc-title {
-      text-align: center; background: #E9EFF8; border: 1px solid #C5D4EA;
-      border-radius: 6px; padding: 7px 10px; font-size: 15px; font-weight: 800; color: var(--ink);
-    }
-    .diff-doc-title.changed { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-hover); }
-
-    /* Slide 9 KPI */
-    .kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .kpi-cell { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 11px 14px; font-variant-numeric: tabular-nums; }
-    .kpi-label { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 4px; }
-    .kpi-val { font-size: 23px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-    .kpi-val.accent { color: var(--accent); }
-    .kpi-val.danger { color: var(--danger); }
-    .kpi-val.safe { color: var(--safe); }
-    .kpi-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
-
-    /* Slide 10 Fan-out */
-    .output-file-row { display: flex; flex-direction: column; gap: 9px; }
-    .output-file { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 10px 13px; }
-    .output-file-name { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-    .output-file-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
-
-    /* Badges & NEIS */
-    .neis-highlight { background: var(--danger-soft); color: var(--danger); padding: 1px 5px; border-radius: 4px; font-weight: 700; text-decoration: underline wavy var(--danger); text-underline-offset: 3px; }
-    .badge-danger { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--danger); background: var(--danger-soft); border: 1px solid #F3C4BE; padding: 2px 8px; border-radius: 999px; }
-    .badge-safe { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--safe); background: var(--safe-soft); border: 1px solid #B7DEC8; padding: 2px 8px; border-radius: 999px; }
-
-    /* Formula */
-    .formula-banner { background: var(--ink); color: #FAF8F4; border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 14px; font-size: clamp(15px, 1.5vw, 19px); font-weight: 700; line-height: 1.5; }
-    .formula-banner .slot { display: inline-block; background: rgba(196, 90, 54, 0.28); border: 1px solid rgba(234, 188, 169, 0.5); color: #FFD7C7; padding: 1px 8px; border-radius: 6px; margin: 0 2px; }
-
-    /* Pack Links */
-    .pack-links { display: flex; flex-direction: column; gap: 8px; }
-    .pack-link-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 13px; }
-
-    /* Bottom Bar */
-    .bottombar { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; background: var(--surface); border-top: 1px solid var(--line); z-index: 20; gap: 16px; }
-    .progress-track { flex: 1; max-width: 520px; height: 6px; background: var(--surface-subtle); border-radius: 999px; overflow: hidden; cursor: pointer; }
-    .progress-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 200ms ease; }
-    .shortcut-hint { font-size: 12px; color: var(--ink-3); display: flex; align-items: center; gap: 10px; }
-    kbd { font-family: var(--font-mono); font-size: 11px; background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: 4px; padding: 1px 5px; color: var(--ink); }
-    .nav-btns { display: flex; align-items: center; gap: 8px; }
-
-    /* Script Drawer */
-    .drawer-backdrop { display: none; position: fixed; inset: 52px 0 48px 0; background: rgba(26, 25, 23, 0.22); z-index: 30; }
-    .drawer-backdrop.open { display: block; }
-    .script-drawer {
-      position: fixed; top: 52px; right: 0; bottom: 48px; width: min(430px, 92vw);
-      background: var(--surface); border-left: 1px solid var(--line-strong);
-      box-shadow: none; visibility: hidden; transform: translateX(100%);
-      transition: transform 200ms ease, visibility 200ms ease;
-      z-index: 35; display: flex; flex-direction: column;
-    }
-    .script-drawer.open { transform: translateX(0); visibility: visible; box-shadow: -8px 0 28px rgba(26, 25, 23, 0.12); }
-    .drawer-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; background: var(--surface-subtle); }
-    .drawer-head h2 { margin: 0; font-size: 14px; font-weight: 800; color: var(--ink); }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
-    .note-block h4 { margin: 0 0 6px; font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em; }
-    .note-block p, .note-block li { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
-    .note-block ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
-    .note-quote { background: var(--bg); border-left: 3px solid var(--ink-3); padding: 11px 13px; border-radius: 0 6px 6px 0; font-size: 13.5px; line-height: 1.65; color: var(--ink); white-space: pre-line; }
-
-    /* Modals */
-    .overview-modal { display: none; position: fixed; inset: 0; background: rgba(26, 25, 23, 0.55); z-index: 50; align-items: center; justify-content: center; padding: 24px; }
-    .overview-modal.open { display: flex; }
-    .overview-card { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); width: min(960px, 95vw); max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-md); }
-    .overview-grid { padding: 18px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-    .overview-item { text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; cursor: pointer; }
-    .overview-item:hover { border-color: var(--accent); background: var(--surface); }
-    .overview-item.current { border-color: var(--accent); background: var(--accent-soft); }
-    .overview-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
-    .overview-title { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-
-    /* Download Modal Body */
-    .dl-modal-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-    .dl-hero-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md); padding: 13px 16px; }
-    .dl-section-label { font-size: 12px; font-weight: 800; color: var(--ink-3); letter-spacing: 0.03em; margin: 0 0 7px; }
-    .dl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .dl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; }
-    .dl-row-meta { min-width: 0; }
-    .dl-row-name { font-family: var(--font-mono); font-size: 11.8px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dl-row-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
-    .share-url-bar { display: flex; align-items: center; gap: 8px; background: var(--surface-subtle); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; }
-    .share-url-text { flex: 1; font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    @media (max-width: 960px) {
-      .cover-grid, .grid-2, .grid-3, .split-60-40, .split-45-55, .kpi-strip, .dl-list { grid-template-columns: 1fr; }
-      .stage-wrap { padding: 14px 16px; }
-      .shortcut-hint, .brand-title { display: none; }
-    }
-  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23B84A27'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='14' fill='%23ffffff'%3ECC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/html-ppt/base.css" />
+  <link rel="stylesheet" id="theme-link" href="./assets/html-ppt/themes/claude-editorial.css" />
+  <link rel="stylesheet" href="./assets/html-ppt/animations/animations.css" />
+  <link rel="stylesheet" href="./assets/html-ppt/workshop-deck.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand-area">
-        <span class="brand-mark" aria-hidden="true">CC</span>
-        <span class="brand-title">Claude Code 교사 문서·한글 업무 활용 1시간 연수</span>
-        <span id="sectionBadge" class="section-pill">Intro</span>
-      </div>
 
-      <div class="topbar-controls">
-        <div class="timer-widget" aria-label="연수 진행 타이머">
-          <span style="color:var(--ink-3);font-weight:600;">진행</span>
-          <span id="elapsedTime" class="timer-time">00:00</span>
-          <span style="color:var(--ink-3);">/ 60:00</span>
-          <button id="btnTimerToggle" class="mini-link-btn" type="button">시작</button>
-          <button id="btnTimerReset" class="mini-link-btn" type="button" title="타이머 초기화">초기화</button>
-        </div>
+  <!-- Floating Workshop Controls (auto-hidden in ?preview=N and print) -->
+  <nav class="workshop-bar" aria-label="슬라이드 제어 및 연수 자료 도구">
+    <button id="wbPrev" class="wb-btn" type="button" title="이전 슬라이드 (←)">←</button>
+    <button id="wbOverview" class="wb-btn" type="button" title="전체 슬라이드 목차 (O)">
+      <span id="wbCounter">1 / 16</span>
+    </button>
+    <button id="wbNext" class="wb-btn" type="button" title="다음 슬라이드 (→)">→</button>
+    <span class="wb-sep" aria-hidden="true"></span>
+    <button id="wbDownloads" class="wb-btn accent" type="button" title="연수 자료 및 실습 파일 받기 (D)">자료 받기 (D)</button>
+    <button id="wbPresenter" class="wb-btn wb-hide-sm" type="button" title="듀얼 모니터 발표자 창 열기 (S)">발표자 창 (S)</button>
+    <button id="wbNotes" class="wb-btn wb-hide-sm" type="button" title="강사 대본 하단 패널 (N)">대본 (N)</button>
+    <button id="wbTheme" class="wb-btn wb-hide-sm" type="button" title="슬라이드 테마 전환 (T)">
+      테마 <span id="wbThemeName" class="wb-theme-tag">에디토리얼</span>
+    </button>
+    <button id="wbFullscreen" class="wb-btn wb-hide-sm" type="button" title="전체화면 전환 (F)">전체화면</button>
+  </nav>
 
-        <button id="btnOverview" class="ctrl-btn" type="button" title="전체 슬라이드 목차 (G)">
-          <span id="slideCounter">1 / 16</span>
-        </button>
+  <!-- 1920x1080 Design Canvas Deck (html-ppt runtime scaled) -->
+  <div class="deck ws-deck" data-w="1920" data-h="1080">
 
-        <button id="btnDownloads" class="ctrl-btn accent" type="button" title="연수 자료 및 실습 파일 받기 (D)">
-          자료 받기 (D)
-        </button>
-
-        <button id="btnScript" class="ctrl-btn primary" type="button" title="강사 대본 열기/닫기 (N)">
-          강사 대본 (N)
-        </button>
-
-        <button id="btnFullscreen" class="ctrl-btn" type="button" title="전체화면 전환 (F)">
-          전체화면
-        </button>
-      </div>
+    <!-- Persistent Top Deck Header (left side only, clear of floating toolbar) -->
+    <header class="ws-header" aria-hidden="true">
+      <span class="ws-brand-badge">CC</span>
+      <span class="ws-header-title">Claude Code 교사 문서·한글 업무 활용 1시간 연수</span>
+      <span id="wsSectionPill" class="ws-section-pill">Intro</span>
+      <span id="wsTimeTag" class="ws-header-time">00~02분</span>
     </header>
 
-    <!-- Slide Stage -->
-    <main class="stage-wrap" id="slideStage">
-
-      <!-- SLIDE 1: Cover -->
-      <section class="slide active" data-section="Intro" data-time="00~02분" data-title="내 폴더의 한글·엑셀 문서를 직접 고치는 AI">
-        <div class="cover-grid">
-          <div>
-            <span class="cover-eyebrow">교원 문서 업무 활용 1시간 시연 · 체험 연수</span>
-            <h1 class="cover-h1">
-              코딩 몰라도<br />
-              내 폴더의 문서를 직접 고치는 AI,<br />
-              <span class="accent">Claude Code</span> 1시간 완성
-            </h1>
-            <p class="cover-desc">
-              채팅창에서 글을 복사해 한글에 옮기던 단계를 넘어, <strong>우리 학교 공식 가정통신문(<code>.hwpx</code>) 양식 수정</strong>부터 수행평가 보고서, 공문 기안문·세특 점검까지 파일 단위로 바로 끝내는 실전 흐름을 익힙니다.
-            </p>
-            <div class="cover-meta">
-              <span><strong>대상</strong> Claude 유료 계정 보유 교사</span>
-              <span><strong>방식</strong> 문서 작업 시연 + 핵심 체험 2회</span>
-              <span><strong>도구</strong> Claude Desktop <code>Code</code> 탭</span>
-            </div>
-            <div class="btn-row" style="margin-top:16px;">
-              <a class="action-btn primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">실습 패키지 받기 (.zip)</a>
-              <button type="button" class="action-btn" data-open-downloads>전체 연수 자료 · 가이드 (D)</button>
-            </div>
+    <!-- ============ SLIDE 1: Cover ============ -->
+    <section class="slide" data-section="Intro" data-time="00~02분" data-title="내 폴더의 한글·엑셀 문서를 직접 고치는 AI">
+      <div class="ws-cover-grid">
+        <div data-anim="fade-up">
+          <span class="ws-cover-eyebrow">교원 문서 업무 활용 1시간 시연 · 체험 연수</span>
+          <h1 class="ws-cover-h1">
+            코딩 몰라도<br />
+            내 폴더의 문서를 직접 고치는 AI,<br />
+            <span class="accent">Claude Code</span> 1시간 완성
+          </h1>
+          <p class="ws-cover-desc">
+            채팅창에서 글을 복사해 한글에 옮기던 단계를 넘어, <strong>우리 학교 공식 가정통신문(<code>.hwpx</code>) 양식 수정</strong>부터 수행평가 보고서, 공문 기안문·세특 점검, GitHub 웹페이지 공개까지 파일 단위로 바로 끝내는 실전 흐름을 익힙니다.
+          </p>
+          <div class="ws-cover-meta">
+            <span><strong>대상</strong>Claude 유료 계정 보유 교사</span>
+            <span><strong>방식</strong>문서 작업 시연 + 핵심 체험 2회</span>
+            <span><strong>도구</strong>Claude Desktop <code>Code</code> 탭</span>
           </div>
-
-          <aside class="roadmap-rail" aria-label="60분 연수 순서">
-            <h3>60분 타임테이블</h3>
-            <div class="rail-item">
-              <div class="rail-time">00–11분</div>
-              <div>
-                <div class="rail-title">Intro · 폴더 열기 &amp; 파이썬 자동 설치</div>
-                <div class="rail-sub">실습 폴더 열기 + 첫 명령으로 Python·한글·엑셀 도구 자동 설치</div>
-              </div>
-            </div>
-            <div class="rail-item">
-              <div class="rail-time">11–26분</div>
-              <div>
-                <div class="rail-title">Part 1 · 한글(<code>.hwpx</code>) 가정통신문 수정 (체험 ①)</div>
-                <div class="rail-sub">영서중 공식 양식 유지하며 새 행사 안내문 완성·다듬기</div>
-              </div>
-            </div>
-            <div class="rail-item">
-              <div class="rail-time">26–41분</div>
-              <div>
-                <div class="rail-title">Part 2 · 성적·설문 엑셀 → 보고서 (체험 ②)</div>
-                <div class="rail-sub">45명 원자료 정제, 통계표, A4 인쇄 분석 리포트</div>
-              </div>
-            </div>
-            <div class="rail-item">
-              <div class="rail-time">41–56분</div>
-              <div>
-                <div class="rail-title">Part 3 · 공문·세특 · CLAUDE.md · GitHub 웹 배포</div>
-                <div class="rail-sub">공문·문자·다국어 3종, 세특 유의어, 웹페이지 무료 공개</div>
-              </div>
-            </div>
-            <div class="rail-item">
-              <div class="rail-time">56–60분</div>
-              <div>
-                <div class="rail-title">Outro · 교무실 문서 응용 4종 &amp; Q&amp;A</div>
-                <div class="rail-sub">활동지·루브릭·계획서 갱신 프롬프트 및 질의응답</div>
-              </div>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- SLIDE 2: Web Claude vs Claude Code -->
-      <section class="slide" data-section="Intro" data-time="02~05분" data-title="웹 클로드 vs 클로드 코드 (문서 업무)">
-        <div class="slide-kicker">INTRO · 핵심 개념 <span class="time-tag">02~05분</span></div>
-        <h2 class="slide-title">복붙하게 하는 ‘상담사’에서, 파일을 직접 고치는 ‘교무실 조교’로</h2>
-        <p class="slide-lead">
-          이름에 ‘Code’가 붙어 있지만 영어 코드는 한 줄도 입력하지 않습니다. 핵심 차이는 <strong>내 폴더의 한글·엑셀 파일을 직접 열어 서식을 유지한 채 수정·저장</strong>할 수 있느냐입니다.
-        </p>
-
-        <table class="data-table" style="margin-bottom:16px;">
-          <thead>
-            <tr>
-              <th style="width:20%;">교무실 문서 업무</th>
-              <th style="width:38%;">웹 클로드 (claude.ai)</th>
-              <th style="width:42%;color:var(--accent);">클로드 코드 (Claude Code)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>가정통신문 (<code>.hwpx</code>)</strong></td>
-              <td>글만 채팅창에 출력 → 교사가 직접 복사해 한글 표·서식 재편집</td>
-              <td><strong>우리 학교 <code>.hwpx</code> 양식(로고·교훈·표)을 유지</strong>한 채 내용만 교체해 새 한글 파일 저장</td>
-            </tr>
-            <tr>
-              <td><strong>수행평가 · 설문 정리</strong></td>
-              <td>엑셀 함수 방법만 설명 → 교사가 수식 입력·차트 별도 제작</td>
-              <td><strong>지저분한 원자료 정제 + 통계 + A4 인쇄 보고서</strong>까지 한 번에 파일 생성</td>
-            </tr>
-            <tr>
-              <td><strong>공문 · 문자 · 다국어</strong></td>
-              <td>문서마다 따로 질문하고 복사해서 파일 3개에 수동 저장</td>
-              <td>회의 메모 1개로 <strong>공문·문자·다국어 파일 3개를 동시 생성</strong></td>
-            </tr>
-            <tr>
-              <td><strong>우리 학교 규칙 기억</strong></td>
-              <td>새 대화마다 학교명·부서·문체·서식 조건을 매번 반복 입력</td>
-              <td>폴더 안 <strong><code>CLAUDE.md</code></strong> 파일 1개로 규칙 자동 적용</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="callout">
-          <strong>오늘 연수의 핵심 원칙:</strong> ① 영어 문법 0개 · ② 원본 파일은 그대로 두고 항상 새 파일로 저장 · ③ 마음에 안 드는 문구·분량은 대화로 10초 만에 수정합니다.
-        </div>
-      </section>
-
-      <!-- SLIDE 3: Setup & Folder Check -->
-      <section class="slide" data-section="Intro" data-time="05~08분" data-title="실습 폴더 열기 & 준비 파일 확인">
-        <div class="slide-kicker">INTRO · 실습 세팅 <span class="time-tag">05~08분</span></div>
-        <h2 class="slide-title">실습 폴더만 열면 바로 시작합니다</h2>
-        <p class="slide-lead">
-          까만 터미널 창 대신 <strong>Claude Desktop 앱의 <code>Code</code> 탭</strong>에서 바탕화면의 실습 폴더를 지정하기만 하면 준비가 끝납니다.
-        </p>
-
-        <div class="split-45-55">
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">지금 화면 체크 3단계</h3>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div><code>실습폴더_선생님배포용.zip</code>을 내려받아 <strong>바탕화면에 압축 해제</strong></div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div><strong>Claude Desktop 실행</strong> 후 상단/사이드바의 <strong><code>Code</code></strong> 탭 클릭</div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div>입력창 아래 <strong>폴더 선택</strong>에서 <code>실습폴더_선생님배포용</code> 지정</div>
-              </li>
-            </ol>
-            <div class="callout safe" style="margin-top:12px;">
-              <strong>비상 경로:</strong> 설치가 안 된 PC는 바로 브라우저 <strong>claude.ai</strong>로 로그인해 동일한 프롬프트로 함께하실 수 있습니다.
-            </div>
-            <div class="btn-row" style="margin-top:10px;">
-              <a class="dl-small-btn primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip" style="height:32px;padding:0 12px;">실습 폴더 ZIP 받기</a>
-              <a class="dl-small-btn" href="./practice_guide.html" target="_blank" rel="noopener" style="height:32px;padding:0 12px;">웹 핸드아웃 열기</a>
-              <button type="button" class="dl-small-btn" data-open-downloads style="height:32px;padding:0 12px;">개별 파일 받기</button>
-            </div>
-          </div>
-
-          <div class="desktop-mock" aria-label="Claude Desktop Code 탭 화면 구조 예시">
-            <div class="desktop-chrome">
-              <span>Claude Desktop</span>
-              <div class="chrome-tabs">
-                <span class="chrome-tab">Chat</span>
-                <span class="chrome-tab active">Code</span>
-              </div>
-            </div>
-            <div class="desktop-body">
-              <div class="mock-prompt-box">
-                <div class="mock-prompt-placeholder">“여기에 한국어로 문서 작업 지시를 붙여넣고 Enter를 누릅니다...”</div>
-                <div class="mock-control-row">
-                  <span class="folder-chip">폴더: 실습폴더_선생님배포용</span>
-                  <span style="font-size:12px;font-weight:700;color:var(--safe);">준비 파일 6개 인식됨</span>
-                </div>
-              </div>
-              <div class="panel-subtle" style="font-size:12.5px;line-height:1.65;">
-                <div style="font-weight:800;color:var(--ink);margin-bottom:4px;">폴더 안에 들어 있는 오늘의 실습 파일</div>
-                <div>• <code>실습1_영서중_가정통신문_양식.hwpx</code> · <code>실습1_교무회의_거친메모.txt</code></div>
-                <div>• <code>실습2_수행평가_설문원자료.xlsx</code> (· <code>.csv</code>) · <code>실습3_학생관찰메모.csv</code></div>
-                <div>• <code>CLAUDE.md</code> (우리 학교 문서·한글 수정 자동 규칙서)</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 4: Python Auto-Install via Claude Code -->
-      <section class="slide" data-section="Intro" data-time="08~11분" data-title="[첫 명령] 클로드 코드로 파이썬·한글 도구 자동 설치">
-        <div class="slide-kicker">INTRO · 첫 명령 체험 <span class="time-tag">08~11분</span></div>
-        <h2 class="slide-title">프로그램·라이브러리 설치도 말로 끝냅니다</h2>
-        <p class="slide-lead">
-          한글(<code>.hwpx</code>)과 엑셀(<code>.xlsx</code>) 파일을 안정적으로 다루려면 파이썬과 전용 라이브러리가 필요합니다. 직접 찾아 설치하지 말고 <strong>클로드 코드에게 말로 시켜 1분 만에 자동 세팅</strong>하세요.
-        </p>
-
-        <div class="split-60-40">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">프롬프트 0 · 파이썬 + 한글(python-hwpx) · 엑셀(openpyxl) 자동 설치</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt0">프롬프트 복사</button>
-            </div>
-            <pre id="prompt0" class="prompt-body">내 컴퓨터에 파이썬이랑 한글·엑셀 작업용 라이브러리(python-hwpx, openpyxl)가 깔려 있는지 확인하고, 없으면 자동으로 설치해서 잘 작동하는지 확인해줘.</pre>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">실행 중 확인 포인트</h3>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div><strong>이미 깔려 있다면?</strong> 3초 만에 버전만 확인하고 바로 통과합니다.</div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div><strong>설치 승인 창이 뜨면?</strong> Claude 명령 실행 <strong>허용(Allow)</strong>이나 Windows 창 <strong>예(Yes)</strong>를 클릭하세요.</div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div><strong>재시작 없이 바로 사용:</strong> <code>CLAUDE.md</code> 규칙에 따라 설치된 경로를 직접 찾아 바로 이어서 작업합니다.</div>
-              </li>
-            </ol>
-            <div class="callout safe" style="margin-top:12px;">
-              <strong>학교 방화벽으로 설치가 막혀도 괜찮습니다:</strong> Part 1(<code>.hwpx</code>)은 PowerShell로, Part 2(엑셀)는 <code>2-B CSV 전용</code> 프롬프트로 그대로 실습할 수 있습니다.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 5: Part 1 HWPX Concept + Real Yeongseo Template Showcase -->
-      <section class="slide" data-section="Part 1" data-time="11~14분" data-title="Part 1. 한글(.hwpx) 양식 수정 원리">
-        <div class="slide-kicker">PART 1 · 한글 문서 자동화 핵심 <span class="time-tag">11~14분</span></div>
-        <h2 class="slide-title">우리 학교 한글(<code>.hwpx</code>) 가정통신문, 양식은 그대로 내용만 교체</h2>
-        <p class="slide-lead">
-          신형 한글 파일(<code>.hwpx</code>)은 내부가 표준 XML 문서 구조여서, Claude Code가 <strong>학교 교표·교훈·표 서식·하단 직인</strong>을 그대로 둔 채 본문과 표 내용만 정확히 갈아끼울 수 있습니다.
-        </p>
-
-        <div class="split-60-40">
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <div class="panel">
-              <h3 style="margin:0 0 10px;font-size:15.5px;">무엇은 지키고, 무엇만 바꿀까요?</h3>
-              <table class="data-table" style="font-size:13px;">
-                <thead>
-                  <tr><th style="width:28%;">구분</th><th>대상 요소</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="badge-safe">100% 유지</span></td>
-                    <td>상단 교훈 · ‘영서 통신’ 타이틀 · 학교 교표 로고 · 청렴 마크 · 학교 주소 · 3단 표 테두리/글꼴 · 하단 <strong>영서중학교장</strong> 및 공익제보센터</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge-danger" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-border);">내용만 교체</span></td>
-                    <td>담당 부서(교무부→2학년부) · 제목 배너 · 인사말 · 표 안의 행사 일정·참가비·준비물·마감일 · 하단 발신 날짜</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="callout">
-              <strong>교무실 3초 팁:</strong> 기존에 갖고 계신 파일이 구형 <code>.hwp</code>라면 한글에서 <strong>[파일 → 다른 이름으로 저장 → 파일 형식: HWPX 문서]</strong>로 한 번만 저장하시면 똑같이 수정할 수 있습니다.
-            </div>
-          </div>
-
-          <figure class="hwpx-preview-frame" style="margin:0;">
-            <img class="hwpx-preview-img" src="./assets/yeongseo_template_preview.png" alt="영서중학교 공식 가정통신문 양식 미리보기" />
-            <figcaption class="hwpx-preview-cap">실습1 원본 양식: <code>실습1_영서중_가정통신문_양식.hwpx</code></figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <!-- SLIDE 6: Part 1 Hands-on Prompt (HWPX Edit) -->
-      <section class="slide" data-section="Part 1" data-time="14~22분" data-title="[체험 ①] 우리 학교 가정통신문(.hwpx) 수정">
-        <div class="slide-kicker">PART 1 · 전원 체험 ① <span class="time-tag">14~22분</span></div>
-        <h2 class="slide-title">회의 메모 한 장으로 새 영서중 가정통신문(<code>.hwpx</code>) 완성하기</h2>
-        <p class="slide-lead">
-          아래 <strong>프롬프트 복사</strong> 버튼을 눌러 Claude Code에 붙여넣고 Enter를 치세요. 약 30초 뒤 폴더에 새 한글 파일이 생성됩니다.
-        </p>
-
-        <div class="split-60-40">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">프롬프트 1-A · 결과_현장체험학습_가정통신문.hwpx</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt1a">프롬프트 복사</button>
-            </div>
-            <pre id="prompt1a" class="prompt-body">'실습1_영서중_가정통신문_양식.hwpx'의 학교 양식은 그대로 두고, '실습1_교무회의_거친메모.txt' 내용으로 2학년 현장체험학습 가정통신문을 만들어 '결과_현장체험학습_가정통신문.hwpx'로 저장해줘.</pre>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">실행 후 확인 순서</h3>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div>Claude Code가 <code>.hwpx</code> 내부 XML과 <code>실습1_교무회의_거친메모.txt</code>를 읽고 새 파일을 저장할 때까지 <strong>20~40초 대기</strong>합니다.</div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div>탐색기에서 <code>실습폴더_선생님배포용</code> 폴더를 열어 <code>결과_현장체험학습_가정통신문.hwpx</code>를 찾습니다.</div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div><strong>더블클릭해 한컴오피스(한글)</strong>에서 학교 로고·표·본문이 깔끔하게 바뀌었는지 바로 확인합니다.</div>
-              </li>
-            </ol>
-            <div class="callout safe" style="margin-top:12px;">
-              <strong>충돌 방지 팁:</strong> 한글로 열어본 뒤 다시 수정할 때는 <strong>한글 창을 닫거나</strong> 새 파일명(<code>_v2.hwpx</code>)으로 저장하라고 시키세요.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 7: Part 1 Before/After + Tiki-Taka Refinement -->
-      <section class="slide" data-section="Part 1" data-time="22~26분" data-title="[티키타카 수정] 방금 만든 한글 문서 다듬기">
-        <div class="slide-kicker">PART 1 · 변환 비교 &amp; 말로 다듬기 <span class="time-tag">22~26분</span></div>
-        <h2 class="slide-title">원본 양식은 그대로, 내용 수정은 대화 한 줄로 끝냅니다</h2>
-        <p class="slide-lead">
-          왼쪽 탭으로 <strong>변환 전·후</strong>를 비교해 보고, 오른쪽 수정 프롬프트 중 하나를 방금 대화창에 이어 붙여넣어 보세요.
-        </p>
-
-        <div class="split-45-55">
-          <div>
-            <div class="tab-bar" role="tablist" aria-label="한글 양식 변환 전후 비교">
-              <button type="button" class="tab-btn" data-hwpx-diff="before">변환 전 (기존 양식)</button>
-              <button type="button" class="tab-btn active" data-hwpx-diff="after">변환 후 (새 가정통신문)</button>
-            </div>
-            <div id="hwpxDiffBox" class="diff-doc"></div>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <div class="prompt-box">
-              <div class="prompt-head">
-                <span class="prompt-label">수정 1 · 1쪽 분량 압축 &amp; 핵심 강조</span>
-                <button type="button" class="copy-btn" data-copy-target="mod1">복사</button>
-              </div>
-              <pre id="mod1" class="prompt-body">'결과_현장체험학습_가정통신문.hwpx'에서 참가비 무료랑 신청 마감일만 더 잘 보이게 강조하고, A4 1쪽에 딱 맞게 줄여서 새 파일로 저장해줘.</pre>
-            </div>
-
-            <div class="prompt-box">
-              <div class="prompt-head">
-                <span class="prompt-label">수정 2 · 안내 문구 1줄 추가</span>
-                <button type="button" class="copy-btn" data-copy-target="mod2">복사</button>
-              </div>
-              <pre id="mod2" class="prompt-body">방금 만든 가정통신문 마지막 표에 '멀미약은 출발 30분 전 미리 복용' 안내 한 줄만 추가해서 새 파일로 저장해줘.</pre>
-            </div>
-
-            <div class="prompt-box">
-              <div class="prompt-head">
-                <span class="prompt-label">수정 3 · 모바일 확인용 HTML 버전 동시 변환</span>
-                <button type="button" class="copy-btn" data-copy-target="mod3">복사</button>
-              </div>
-              <pre id="mod3" class="prompt-body">방금 만든 가정통신문 내용을 스마트폰에서도 보기 좋은 웹 문서(.html)로도 하나 더 만들어줘.</pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 8: Part 2 Dirty Data Inspection -->
-      <section class="slide" data-section="Part 2" data-time="26~29분" data-title="Part 2. 지저분한 수행평가·설문 원자료">
-        <div class="slide-kicker">PART 2 · 엑셀 → 보고서 문서 자동화 <span class="time-tag">26~29분</span></div>
-        <h2 class="slide-title">함수 하나 없이, 현실처럼 지저분한 45명 데이터 정리하기</h2>
-        <p class="slide-lead">
-          폴더 속 <code>실습2_수행평가_설문원자료.xlsx</code>(.csv)에는 학급 표기 오타, 단위 문자, 빈칸·결시·미제출, 그리고 주관식 건의사항 45건이 섞여 있습니다.
-        </p>
-
-        <table class="data-table" style="margin-bottom:14px;">
-          <thead>
-            <tr>
-              <th>학번</th>
-              <th>성명</th>
-              <th>학급</th>
-              <th>탐구보고서(40)</th>
-              <th>모둠발표(30)</th>
-              <th>성찰일지(30)</th>
-              <th>만족도</th>
-              <th>수업건의사항(주관식)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>20103</td>
-              <td>박지훈</td>
-              <td class="cell-warn">2-1</td>
-              <td class="cell-warn">35점</td>
-              <td>27</td>
-              <td>26</td>
-              <td>5</td>
-              <td>예시 자료를 먼저 보여주셔서 보고서 쓰기가 쉬웠습니다.</td>
-            </tr>
-            <tr>
-              <td>20105</td>
-              <td>정도윤</td>
-              <td>2학년 1반</td>
-              <td class="cell-err">(빈칸)</td>
-              <td>22</td>
-              <td>24</td>
-              <td>3</td>
-              <td>마감 날짜를 까먹어서 못 냈어요. 알림장에 올려주세요.</td>
-            </tr>
-            <tr>
-              <td>20108</td>
-              <td>윤지우</td>
-              <td>2학년 1반</td>
-              <td>26</td>
-              <td class="cell-err">결시</td>
-              <td>21</td>
-              <td>3</td>
-              <td>발표 날 아파서 못 왔는데 재응시 일정을 알고 싶습니다.</td>
-            </tr>
-            <tr>
-              <td>20204</td>
-              <td>류도현</td>
-              <td class="cell-warn">2반</td>
-              <td>38</td>
-              <td>29</td>
-              <td>29</td>
-              <td>5</td>
-              <td>친구들과 협력해서 결과물을 만드니 뿌듯했습니다.</td>
-            </tr>
-            <tr>
-              <td>20205</td>
-              <td>전다은</td>
-              <td>2학년 2반</td>
-              <td class="cell-err">미제출</td>
-              <td>20</td>
-              <td>22</td>
-              <td>3</td>
-              <td>탐구 주제를 정하는 게 어려워 주제 예시가 더 필요해요.</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="grid-3">
-          <div class="panel-subtle" style="font-size:13.5px;">
-            <strong>① 표기·단위 오타</strong><br /><code>2-1</code>, <code>2반</code>, <code>35점</code>, <code>28점</code> 자동 통일
-          </div>
-          <div class="panel-subtle" style="font-size:13.5px;">
-            <strong>② 결측·결시·미제출 5명</strong><br />0점 처리 + 재응시 명단 자동 추출
-          </div>
-          <div class="panel-subtle" style="font-size:13.5px;">
-            <strong>③ 주관식 건의사항 45건</strong><br />긍정·개선·제안 3대 주제로 자동 요약
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 9: Part 2 Hands-on Prompt -->
-      <section class="slide" data-section="Part 2" data-time="29~37분" data-title="[체험 ②] 엑셀 정리 & 보고서 프롬프트">
-        <div class="slide-kicker">PART 2 · 시연 + 체험 ② <span class="time-tag">29~37분</span></div>
-        <h2 class="slide-title">새 세션(<code>/clear</code>)을 열고 데이터 분석 · 보고서를 맡겨 보세요</h2>
-        <p class="slide-lead">
-          작업 주제가 바뀌었으니 <strong>새 세션(+)</strong>이나 <code>/clear</code>로 대화를 비운 뒤, 방금 설치한 파이썬으로 <strong>2-A(엑셀+보고서)</strong>를 실행하세요. (파이썬 설치가 막힌 PC만 2-B 사용)
-        </p>
-
-        <div class="tab-bar" role="tablist" aria-label="체험 2 프롬프트 선택">
-          <button type="button" class="tab-btn active" data-tab-group="p2" data-tab="p2a">2-A. 기본 풀버전 (엑셀 + A4 보고서)</button>
-          <button type="button" class="tab-btn" data-tab-group="p2" data-tab="p2b">2-B. 초안전 CSV 전용 (Python 없는 학교 PC)</button>
-        </div>
-
-        <div id="p2a" class="tab-pane active" data-pane-group="p2">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">프롬프트 2-A · 정리 파일 + A4 분석 보고서 동시 생성</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt2a">프롬프트 복사</button>
-            </div>
-            <pre id="prompt2a" class="prompt-body">'실습2_수행평가_설문원자료.xlsx'의 오타와 빈칸을 정리해서 총점·등급과 반별 통계를 새 엑셀 파일로 저장하고, 주관식 건의사항 요약과 그래프가 들어간 보고서(결과_수행평가_분석리포트.html)도 만들어줘.</pre>
+          <div class="btn-row" style="margin-top:26px;">
+            <a class="ws-btn primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">실습 패키지 받기 (.zip)</a>
+            <button type="button" class="ws-btn" data-open-downloads>전체 연수 자료 · 가이드 (D)</button>
           </div>
         </div>
 
-        <div id="p2b" class="tab-pane" data-pane-group="p2">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">프롬프트 2-B · 외부 프로그램 없이 100% 작동</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt2b">프롬프트 복사</button>
-            </div>
-            <pre id="prompt2b" class="prompt-body">파이썬 없이 '실습2_수행평가_설문원자료.csv'를 읽어서 오타·빈칸 정리와 총점·등급을 새 CSV로 저장하고, 그래프와 주관식 요약이 들어간 보고서(결과_수행평가_분석리포트.html)를 만들어줘.</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 10: Part 2 Verified Report Preview -->
-      <section class="slide" data-section="Part 2" data-time="37~41분" data-title="[결과 미리보기] 수행평가 분석 보고서">
-        <div class="slide-kicker">PART 2 · 실제 샘플 데이터 분석 결과 <span class="time-tag">37~41분</span></div>
-        <h2 class="slide-title">숫자 표가 10초 만에 협의회 · 결재 보고서로 바뀝니다</h2>
-        <p class="slide-lead">
-          <code>실습2_수행평가_설문원자료</code> 45명 데이터를 실제로 산출한 결과입니다. 브라우저에서 <kbd>Ctrl</kbd>+<kbd>P</kbd>를 누르면 A4 보고서로 바로 인쇄됩니다.
-        </p>
-
-        <div class="kpi-strip">
-          <div class="kpi-cell">
-            <div class="kpi-label">전체 평균 (45명)</div>
-            <div class="kpi-val">80.4점</div>
-            <div class="kpi-sub">3개 반 각 15명 기준</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">최고 평균 학급</div>
-            <div class="kpi-val accent">2학년 3반</div>
-            <div class="kpi-sub">82.8점 (최고 97 / 최저 49)</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">재응시·확인 필요</div>
-            <div class="kpi-val danger">5명</div>
-            <div class="kpi-sub">빈칸 3 · 결시 1 · 미제출 1</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label">평균 수업 만족도</div>
-            <div class="kpi-val safe">4.19 / 5.0</div>
-            <div class="kpi-sub">응답 43명 (미응답 2명)</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="panel">
-            <h3 style="margin:0 0 10px;font-size:14.5px;">반별 평균 비교 &amp; 등급 분포 (실제 산출값)</h3>
-            <svg viewBox="0 0 420 148" width="100%" height="148" role="img" aria-label="반별 평균 비교: 1반 79.7점, 2반 78.7점, 3반 82.8점">
-              <line x1="90" y1="14" x2="90" y2="122" stroke="#DFD8CB" stroke-width="1" />
-              <line x1="210" y1="14" x2="210" y2="122" stroke="#EFEAE0" stroke-width="1" stroke-dasharray="3 3" />
-              <line x1="330" y1="14" x2="330" y2="122" stroke="#EFEAE0" stroke-width="1" stroke-dasharray="3 3" />
-              <text x="82" y="38" text-anchor="end" font-size="12.5" font-weight="700" fill="#1A1917">2학년 1반</text>
-              <rect x="90" y="23" width="239" height="22" rx="4" fill="#6B665E" />
-              <text x="336" y="39" font-size="12.5" font-weight="700" fill="#1A1917">79.7점</text>
-              <text x="82" y="74" text-anchor="end" font-size="12.5" font-weight="700" fill="#1A1917">2학년 2반</text>
-              <rect x="90" y="59" width="236" height="22" rx="4" fill="#6B665E" />
-              <text x="333" y="75" font-size="12.5" font-weight="700" fill="#1A1917">78.7점</text>
-              <text x="82" y="110" text-anchor="end" font-size="12.5" font-weight="700" fill="#C45A36">2학년 3반</text>
-              <rect x="90" y="95" width="248" height="22" rx="4" fill="#C45A36" />
-              <text x="345" y="111" font-size="12.5" font-weight="800" fill="#C45A36">82.8점</text>
-              <text x="90" y="140" font-size="11" fill="#6B665E">0</text>
-              <text x="210" y="140" text-anchor="middle" font-size="11" fill="#6B665E">40</text>
-              <text x="330" y="140" text-anchor="middle" font-size="11" fill="#6B665E">80</text>
-              <text x="390" y="140" text-anchor="end" font-size="11" fill="#6B665E">100점</text>
-            </svg>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;font-variant-numeric:tabular-nums;">
-              <span class="badge-safe">A (90+) 16명 · 35.6%</span>
-              <span style="padding:2px 8px;border-radius:999px;background:var(--surface-subtle);font-weight:700;">B 12명 · 26.7%</span>
-              <span style="padding:2px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);font-weight:700;">C 8명 · 17.8%</span>
-              <span class="badge-danger">D (&lt;70) 9명 · 20.0%</span>
-            </div>
-          </div>
-
-          <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+        <aside class="ws-roadmap" aria-label="60분 연수 순서">
+          <div class="ws-roadmap-head">60분 타임테이블</div>
+          <div class="ws-rail-item">
+            <div class="ws-rail-time">00–11분</div>
             <div>
-              <h3 style="margin:0 0 6px;font-size:14.5px;">재응시 · 확인 필요 명단 (5명)</h3>
-              <div style="font-size:12.5px;line-height:1.65;color:var(--ink-2);font-variant-numeric:tabular-nums;">
-                <strong>20105 정도윤</strong>(1반·탐구보고서 빈칸) · <strong>20108 윤지우</strong>(1반·모둠발표 결시) · <strong>20205 전다은</strong>(2반·탐구보고서 미제출) · <strong>20208 문연우</strong>(2반·성찰일지 빈칸) · <strong>20307 주지안</strong>(3반·탐구보고서 빈칸)
+              <div class="ws-rail-title">Intro · 폴더 열기 &amp; 파이썬 자동 설치</div>
+              <div class="ws-rail-sub">실습 폴더 열기 + 첫 명령으로 Python·한글·엑셀 도구 자동 설치</div>
+            </div>
+          </div>
+          <div class="ws-rail-item">
+            <div class="ws-rail-time">11–26분</div>
+            <div>
+              <div class="ws-rail-title">Part 1 · 한글(<code>.hwpx</code>) 가정통신문 수정 (체험 ①)</div>
+              <div class="ws-rail-sub">영서중 공식 양식 유지하며 새 행사 안내문 완성·다듬기</div>
+            </div>
+          </div>
+          <div class="ws-rail-item">
+            <div class="ws-rail-time">26–41분</div>
+            <div>
+              <div class="ws-rail-title">Part 2 · 성적·설문 엑셀 → 보고서 (체험 ②)</div>
+              <div class="ws-rail-sub">45명 원자료 정제, 통계표, A4 인쇄 분석 리포트</div>
+            </div>
+          </div>
+          <div class="ws-rail-item">
+            <div class="ws-rail-time">41–56분</div>
+            <div>
+              <div class="ws-rail-title">Part 3 · 공문·세특 · CLAUDE.md · GitHub 웹 배포</div>
+              <div class="ws-rail-sub">공문·문자·다국어 3종, 세특 유의어, 웹페이지 무료 공개</div>
+            </div>
+          </div>
+          <div class="ws-rail-item">
+            <div class="ws-rail-time">56–60분</div>
+            <div>
+              <div class="ws-rail-title">Outro · 교무실 문서 응용 4종 &amp; Q&amp;A</div>
+              <div class="ws-rail-sub">활동지·루브릭·계획서 갱신 프롬프트 및 질의응답</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <aside class="notes">
+        <p>선생님들 안녕하세요! 지난 안티그래비티 연수에서는 수업용 타이머나 룰렛 같은 교실 도구를 만들어 보셨는데요. 오늘은 선생님들이 이미 갖고 계신 Claude 유료 계정으로 <strong>교무실에서 매일 하는 문서 작업을 줄이는 법</strong>에 집중해 보겠습니다.</p>
+        <p>특히 <strong>우리 영서중학교 공식 한글(<code>.hwpx</code>) 가정통신문 양식</strong>을 AI가 직접 열어 수정하는 실습부터, 엑셀 보고서, 공문·세특, 그리고 GitHub 무료 웹페이지 공개까지 60분 동안 함께해 봅니다.</p>
+        <p><em>진행 팁:</em> 아직 실습 ZIP을 못 받으신 선생님께는 표지의 <code>실습 패키지 받기 (.zip)</code> 버튼이나 상단 <code>자료 받기 (D)</code>를 눌러 지금 바로 내려받으시라고 안내하고 다음 장으로 넘어갑니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 2: Web Claude vs Claude Code ============ -->
+    <section class="slide" data-section="Intro" data-time="02~05분" data-title="웹 클로드 vs 클로드 코드 (문서 업무)">
+      <div class="ws-kicker">INTRO · 핵심 개념 <span class="time-tag">02~05분</span></div>
+      <h2 class="ws-title">복붙하게 하는 ‘상담사’에서, 파일을 직접 고치는 ‘교무실 조교’로</h2>
+      <p class="ws-lead">
+        이름에 ‘Code’가 붙어 있지만 영어 코드는 한 줄도 입력하지 않습니다. 핵심 차이는 <strong>내 폴더의 한글·엑셀 파일을 직접 열어 서식을 유지한 채 수정·저장</strong>할 수 있느냐입니다.
+      </p>
+
+      <table class="ws-table" style="margin-bottom:24px;" data-anim="fade-up">
+        <thead>
+          <tr>
+            <th style="width:21%;">교무실 문서 업무</th>
+            <th style="width:37%;">웹 클로드 (claude.ai)</th>
+            <th style="width:42%;color:var(--accent);">클로드 코드 (Claude Code)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>가정통신문 (<code>.hwpx</code>)</strong></td>
+            <td>글만 채팅창에 출력 → 교사가 직접 복사해 한글 표·서식 재편집</td>
+            <td><strong>우리 학교 <code>.hwpx</code> 양식(로고·교훈·표)을 유지</strong>한 채 내용만 교체해 새 한글 파일 저장</td>
+          </tr>
+          <tr>
+            <td><strong>수행평가 · 설문 정리</strong></td>
+            <td>엑셀 함수 방법만 설명 → 교사가 수식 입력·차트 별도 제작</td>
+            <td><strong>지저분한 원자료 정제 + 통계 + A4 인쇄 보고서</strong>까지 한 번에 파일 생성</td>
+          </tr>
+          <tr>
+            <td><strong>공문 · 문자 · 다국어</strong></td>
+            <td>문서마다 따로 질문하고 복사해서 파일 3개에 수동 저장</td>
+            <td>회의 메모 1개로 <strong>공문·문자·다국어 파일 3개를 동시 생성</strong></td>
+          </tr>
+          <tr>
+            <td><strong>우리 학교 규칙 기억</strong></td>
+            <td>새 대화마다 학교명·부서·문체·서식 조건을 매번 반복 입력</td>
+            <td>폴더 안 <strong><code>CLAUDE.md</code></strong> 파일 1개로 규칙 자동 적용</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>오늘 연수의 핵심 원칙:</strong> ① 영어 문법 0개 · ② 원본 파일은 그대로 두고 항상 새 파일로 저장 · ③ 마음에 안 드는 문구·분량은 대화로 10초 만에 수정합니다.
+      </div>
+
+      <aside class="notes">
+        <p>웹 클로드한테 가정통신문 써달라고 하면 채팅창에 글만 띄워줘서, 결국 내가 복사해서 한글 표 서식 다시 맞추느라 시간을 다 쓰셨죠.</p>
+        <p><strong>클로드 코드는 내 컴퓨터 폴더에 직접 들어가</strong> 우리 학교 한글(<code>.hwpx</code>) 양식의 로고와 표는 그대로 둔 채 내용만 바꿔 새 한글 파일로 저장해 줍니다.</p>
+        <p><em>예상 질문:</em> 추가 결제가 필요한가요? → 기존 Claude Pro·Max·Team 유료 계정에 포함되어 있습니다. 그럼 바로 실습 폴더를 열어 보겠습니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 3: Setup & Folder Check ============ -->
+    <section class="slide" data-section="Intro" data-time="05~08분" data-title="실습 폴더 열기 & 준비 파일 확인">
+      <div class="ws-kicker">INTRO · 실습 세팅 <span class="time-tag">05~08분</span></div>
+      <h2 class="ws-title">실습 폴더만 열면 바로 시작합니다</h2>
+      <p class="ws-lead">
+        까만 터미널 창 대신 <strong>Claude Desktop 앱의 <code>Code</code> 탭</strong>에서 바탕화면의 실습 폴더를 지정하기만 하면 준비가 끝납니다.
+      </p>
+
+      <div class="ws-split-45-55">
+        <div class="ws-card">
+          <h3>지금 화면 체크 3단계</h3>
+          <ol class="step-list" data-anim="stagger-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><code>실습폴더_선생님배포용.zip</code>을 내려받아 <strong>바탕화면에 압축 해제</strong></div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><strong>Claude Desktop 실행</strong> 후 상단/사이드바의 <strong><code>Code</code></strong> 탭 클릭</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div>입력창 아래 <strong>폴더 선택</strong>에서 <code>실습폴더_선생님배포용</code> 지정</div>
+            </li>
+          </ol>
+          <div class="callout good" style="margin-top:20px;">
+            <strong>비상 경로:</strong> 설치가 안 된 PC는 브라우저 <strong>claude.ai</strong>로 로그인해 동일한 프롬프트로 함께하실 수 있습니다.
+          </div>
+          <div class="btn-row" style="margin-top:18px;">
+            <a class="ws-btn sm primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">실습 폴더 ZIP 받기</a>
+            <a class="ws-btn sm" href="./practice_guide.html" target="_blank" rel="noopener">웹 핸드아웃 열기</a>
+            <button type="button" class="ws-btn sm" data-open-downloads>개별 파일 받기</button>
+          </div>
+        </div>
+
+        <div class="desktop-mock" aria-label="Claude Desktop Code 탭 화면 구조 예시">
+          <div class="desktop-chrome">
+            <span>Claude Desktop</span>
+            <div class="chrome-tabs">
+              <span class="chrome-tab">Chat</span>
+              <span class="chrome-tab active">Code</span>
+            </div>
+          </div>
+          <div class="desktop-body">
+            <div class="mock-prompt-box">
+              <div class="mock-prompt-placeholder">“여기에 한국어로 문서 작업 지시를 붙여넣고 Enter를 누릅니다...”</div>
+              <div class="mock-control-row">
+                <span class="folder-chip">폴더: 실습폴더_선생님배포용</span>
+                <span class="badge-good">준비 파일 6개 인식됨</span>
               </div>
             </div>
-            <div style="padding-top:10px;border-top:1px solid var(--line);">
-              <h3 style="margin:0 0 6px;font-size:14.5px;">주관식 건의사항 3대 요약</h3>
-              <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--ink-2);">
-                <li><strong>긍정:</strong> 모둠 토론·실험·활동지 중심 참여형 수업 만족도 높음</li>
-                <li><strong>개선 요청:</strong> 보고서 작성 시간 여유 확보 및 채점 기준·예시 사전 안내</li>
-                <li><strong>수업 제안:</strong> 시각 자료·정리 확인 문제 확대 희망</li>
-              </ul>
+            <div class="ws-card-soft" style="font-size:18.5px;line-height:1.7;">
+              <div style="font-weight:800;color:var(--text-1);margin-bottom:8px;">폴더 안에 들어 있는 오늘의 실습 파일</div>
+              <div>• <code>실습1_영서중_가정통신문_양식.hwpx</code> · <code>실습1_교무회의_거친메모.txt</code></div>
+              <div>• <code>실습2_수행평가_설문원자료.xlsx</code> (· <code>.csv</code>) · <code>실습3_학생관찰메모.csv</code></div>
+              <div>• <code>CLAUDE.md</code> (우리 학교 문서·한글 수정 자동 규칙서)</div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- SLIDE 10: Part 3 Demo A (Multi Admin Docs) -->
-      <section class="slide" data-section="Part 3" data-time="41~46분" data-title="[시연 A] 메모 1개 → 공문·문자·다국어 3종">
-        <div class="slide-kicker">PART 3 · 집중 시연 A <span class="time-tag">41~46분</span></div>
-        <h2 class="slide-title">같은 회의 메모 1개로 공문 · e알리미 · 다국어 안내문 동시 생성</h2>
-        <p class="slide-lead">
-          한글 가정통신문을 만들고 난 뒤, 같은 메모 파일로 결재용 공문과 학부모 안내 문자, 다문화 가정용 안내문까지 <strong>파일 3개를 한꺼번에</strong> 뽑습니다.
-        </p>
+      <aside class="notes">
+        <p>Claude Desktop 앱에서 <strong><code>Code</code> 탭</strong>을 누르고, 바탕화면에 압축 푼 <code>실습폴더_선생님배포용</code>을 선택해 주세요.</p>
+        <p>오른쪽 화면처럼 폴더 안에 우리 영서중 가정통신문 양식, 회의 메모, 수행평가 엑셀, 관찰 메모, 그리고 <strong><code>CLAUDE.md</code>까지 6개 파일</strong>이 준비되어 있으면 바로 시작할 수 있습니다.</p>
+        <p><em>8분 마일스톤:</em> 설치가 안 된 PC나 Git 설치 메시지가 뜨는 PC는 당일 바로 <code>claude.ai</code> 웹으로 전환해 따라오도록 안내하고 다음 장으로 넘어가세요.</p>
+      </aside>
+    </section>
 
-        <div class="split-45-55">
-          <div class="output-file-row">
-            <div class="panel-subtle" style="font-size:13px;line-height:1.5;">
-              <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:4px;">입력 파일: 실습1_교무회의_거친메모.txt</div>
-              영서중 2학년 현장체험학습 · 국립과천과학관+서울대공원 · 참가비 전액 무료 · 대체식/알레르기 · 사전 안전교육 1시간 · 미참여 도서관 지도
+    <!-- ============ SLIDE 4: Prompt 0 Python + HWPX/Excel Auto-Install ============ -->
+    <section class="slide" data-section="Intro" data-time="08~11분" data-title="[첫 명령] 클로드 코드로 파이썬·한글 도구 자동 설치">
+      <div class="ws-kicker">INTRO · 첫 명령 체험 <span class="time-tag">08~11분</span></div>
+      <h2 class="ws-title">프로그램·라이브러리 설치도 말로 끝냅니다</h2>
+      <p class="ws-lead">
+        한글(<code>.hwpx</code>)과 엑셀(<code>.xlsx</code>) 파일을 안정적으로 다루려면 파이썬과 전용 라이브러리가 필요합니다. 직접 찾아 설치하지 말고 <strong>클로드 코드에게 말로 시켜 1분 만에 자동 세팅</strong>하세요.
+      </p>
+
+      <div class="ws-split-60-40">
+        <div class="prompt-box" data-anim="fade-up">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 0 · 파이썬 + 한글(python-hwpx) · 엑셀(openpyxl) 자동 설치</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt0">프롬프트 복사</button>
+          </div>
+          <pre id="prompt0" class="prompt-body">내 컴퓨터에 파이썬이랑 한글·엑셀 작업용 라이브러리(python-hwpx, openpyxl)가 깔려 있는지 확인하고, 없으면 자동으로 설치해서 잘 작동하는지 확인해줘.</pre>
+        </div>
+
+        <div class="ws-card">
+          <h3>실행 중 확인 포인트</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><strong>이미 깔려 있다면?</strong> 3초 만에 버전만 확인하고 바로 통과합니다.</div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><strong>설치 승인 창이 뜨면?</strong> Claude 명령 실행 <strong>허용(Allow)</strong>이나 Windows 창 <strong>예(Yes)</strong>를 클릭하세요.</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><strong>재시작 없이 바로 사용:</strong> <code>CLAUDE.md</code> 규칙에 따라 설치된 경로를 직접 찾아 바로 이어서 작업합니다.</div>
+            </li>
+          </ol>
+          <div class="callout good" style="margin-top:20px;">
+            <strong>학교 방화벽으로 설치가 막혀도 괜찮습니다:</strong> Part 1(<code>.hwpx</code>)은 PowerShell로, Part 2(엑셀)는 <code>2-B CSV 전용</code> 프롬프트로 그대로 실습할 수 있습니다.
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>한글(<code>.hwpx</code>)과 엑셀(<code>.xlsx</code>)을 다루려면 PC에 파이썬과 전용 라이브러리가 필요한데요. 예전엔 우리가 직접 사이트 가서 받고 명령어 치다 포기했죠?</p>
+        <p>오늘은 <strong>설치도 클로드 코드한테 말로 시킵니다!</strong> 화면의 프롬프트 0을 복사해 붙여넣고 Enter를 쳐보세요. 이미 있으면 3초 만에 통과하고, 없으면 파이썬과 <strong><code>python-hwpx</code>, <code>openpyxl</code></strong>까지 한 번에 설치해 줍니다.</p>
+        <p><em>11분 마일스톤:</em> 설치가 1~2분 더 걸리는 PC가 있어도 기다리지 말고, 백그라운드에서 도는 동안 다음 장(한글 양식 원리) 설명으로 바로 넘어가세요.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 5: Part 1 HWPX Principle + Real Yeongseo Template ============ -->
+    <section class="slide" data-section="Part 1" data-time="11~14분" data-title="Part 1. 한글(.hwpx) 양식 수정 원리">
+      <div class="ws-kicker">PART 1 · 한글 문서 자동화 핵심 <span class="time-tag">11~14분</span></div>
+      <h2 class="ws-title">우리 학교 한글(<code>.hwpx</code>) 가정통신문, 양식은 그대로 내용만 교체</h2>
+      <p class="ws-lead">
+        신형 한글 파일(<code>.hwpx</code>)은 내부가 표준 XML 문서 구조여서, Claude Code가 <strong>학교 교표·교훈·표 서식·하단 직인</strong>을 그대로 둔 채 본문과 표 내용만 정확히 갈아끼울 수 있습니다.
+      </p>
+
+      <div class="ws-split-60-40">
+        <div class="ws-col-stack">
+          <div class="ws-card">
+            <h3>무엇은 지키고, 무엇만 바꿀까요?</h3>
+            <table class="ws-table compact">
+              <thead>
+                <tr><th style="width:26%;">구분</th><th>대상 요소</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="badge-good">100% 유지</span></td>
+                  <td>상단 교훈 · ‘영서 통신’ 타이틀 · 학교 교표 로고 · 청렴 마크 · 학교 주소 · 3단 표 테두리/글꼴 · 하단 <strong>영서중학교장</strong> 및 공익제보센터</td>
+                </tr>
+                <tr>
+                  <td><span class="badge-accent">내용만 교체</span></td>
+                  <td>담당 부서(교무부→2학년부) · 제목 배너 · 인사말 · 표 안의 행사 일정·참가비·준비물·마감일 · 하단 발신 날짜</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout">
+            <strong>교무실 3초 팁:</strong> 기존에 갖고 계신 파일이 구형 <code>.hwp</code>라면 한글에서 <strong>[파일 → 다른 이름으로 저장 → 파일 형식: HWPX 문서]</strong>로 한 번만 저장하시면 똑같이 수정할 수 있습니다.
+          </div>
+        </div>
+
+        <figure class="ws-hwpx-figure" data-anim="rise-in">
+          <div class="img-frame contain">
+            <img src="./assets/yeongseo_template_preview.png" alt="영서중학교 공식 가정통신문 양식 미리보기" />
+          </div>
+          <figcaption class="img-cap">실습1 원본 양식: <code>실습1_영서중_가정통신문_양식.hwpx</code></figcaption>
+        </figure>
+      </div>
+
+      <aside class="notes">
+        <p>교무실에서 가정통신문 쓸 때 백지에서 시작하는 분은 없죠. 다들 기존 양식을 열어 내용만 고치시잖아요. 한글 파일은 구형 <code>.hwp</code>가 아니라 <strong><code>.hwpx</code>로 저장돼 있으면</strong> AI가 직접 열어 고칠 수 있습니다.</p>
+        <p>오른쪽이 실제 우리 <strong>영서중 공식 양식</strong>입니다. 교표·교훈·청렴 마크·3단 표·하단 영서중학교장과 공익제보센터까지 100% 유지하면서 내용만 갈아끼워 보겠습니다.</p>
+        <p><em>전환:</em> 자, 이제 직접 실습 프롬프트를 실행해 새 한글 파일을 만들어 보겠습니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 6: Part 1 Hands-on ① ============ -->
+    <section class="slide" data-section="Part 1" data-time="14~22분" data-title="[체험 ①] 우리 학교 가정통신문(.hwpx) 수정">
+      <div class="ws-kicker">PART 1 · 전원 체험 ① <span class="time-tag">14~22분</span></div>
+      <h2 class="ws-title">회의 메모 한 장으로 새 영서중 가정통신문(<code>.hwpx</code>) 완성하기</h2>
+      <p class="ws-lead">
+        아래 <strong>프롬프트 복사</strong> 버튼을 눌러 Claude Code에 붙여넣고 Enter를 치세요. 약 30초 뒤 폴더에 새 한글 파일이 생성됩니다.
+      </p>
+
+      <div class="ws-split-60-40">
+        <div class="prompt-box" data-anim="fade-up">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 1-A · 결과_현장체험학습_가정통신문.hwpx</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt1a">프롬프트 복사</button>
+          </div>
+          <pre id="prompt1a" class="prompt-body">'실습1_영서중_가정통신문_양식.hwpx'의 학교 양식은 그대로 두고, '실습1_교무회의_거친메모.txt' 내용으로 2학년 현장체험학습 가정통신문을 만들어 '결과_현장체험학습_가정통신문.hwpx'로 저장해줘.</pre>
+        </div>
+
+        <div class="ws-card">
+          <h3>실행 후 확인 순서</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div>Claude Code가 <code>.hwpx</code> 내부 XML과 <code>실습1_교무회의_거친메모.txt</code>를 읽고 새 파일을 저장할 때까지 <strong>20~40초 대기</strong>합니다.</div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div>탐색기에서 <code>실습폴더_선생님배포용</code> 폴더를 열어 <code>결과_현장체험학습_가정통신문.hwpx</code>를 찾습니다.</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><strong>더블클릭해 한컴오피스(한글)</strong>에서 학교 로고·표·본문이 깔끔하게 바뀌었는지 바로 확인합니다.</div>
+            </li>
+          </ol>
+          <div class="callout good" style="margin-top:20px;">
+            <strong>충돌 방지 팁:</strong> 한글로 열어본 뒤 다시 수정할 때는 <strong>한글 창을 닫거나</strong> 새 파일명(<code>_v2.hwpx</code>)으로 저장하라고 시키세요.
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>오늘의 하이라이트 <strong>체험 1번</strong>입니다! 프롬프트가 딱 한 문장이죠? 복사 버튼을 눌러 Claude Code에 붙여넣고 Enter를 쳐보세요.</p>
+        <p>강사가 먼저 실행해서 <strong>한컴오피스(한글)에서 깨짐 없이 열리는 모습</strong>을 보여드린 뒤, 선생님들 모두 탐색기에서 방금 생긴 <code>결과_현장체험학습_가정통신문.hwpx</code>를 더블클릭해 열어보게 안내합니다.</p>
+        <p><em>주의:</em> 한글로 열어둔 채 같은 파일명으로 덮어쓰면 잠금 오류가 나니, 수정할 땐 창을 닫거나 새 이름으로 저장하는 습관을 짚어주세요.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 7: Part 1 Before/After & Refinement ============ -->
+    <section class="slide" data-section="Part 1" data-time="22~26분" data-title="[티키타카 수정] 방금 만든 한글 문서 다듬기">
+      <div class="ws-kicker">PART 1 · 변환 비교 &amp; 말로 다듬기 <span class="time-tag">22~26분</span></div>
+      <h2 class="ws-title">원본 양식은 그대로, 내용 수정은 대화 한 줄로 끝냅니다</h2>
+      <p class="ws-lead">
+        왼쪽 탭으로 <strong>변환 전·후</strong>를 비교해 보고, 오른쪽 수정 프롬프트 중 하나를 방금 대화창에 이어 붙여넣어 보세요.
+      </p>
+
+      <div class="ws-split-45-55">
+        <div>
+          <div class="tab-bar" role="tablist" aria-label="한글 양식 변환 전후 비교">
+            <button type="button" class="tab-btn" data-hwpx-diff="before">변환 전 (기존 양식)</button>
+            <button type="button" class="tab-btn active" data-hwpx-diff="after">변환 후 (새 가정통신문)</button>
+          </div>
+          <div id="hwpxDiffBox" class="diff-doc"></div>
+        </div>
+
+        <div class="ws-col-stack" data-anim="stagger-list">
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">수정 1 · 1쪽 분량 압축 &amp; 핵심 강조</span>
+              <button type="button" class="copy-btn" data-copy-target="mod1">복사</button>
             </div>
-            <div class="output-file">
-              <div class="output-file-name">1. 결과_공문기안문_초안.md</div>
-              <div class="output-file-desc">내부 결재용 목적·일정표·안전교육 1시간·전세버스 점검 반영</div>
-            </div>
-            <div class="output-file">
-              <div class="output-file-name">2. 결과_학부모문자_e알리미.txt</div>
-              <div class="output-file-desc">e알리미·문자 복붙용 350자 이내 핵심 요약</div>
-            </div>
-            <div class="output-file">
-              <div class="output-file-name">3. 결과_다국어_가정통신문.html</div>
-              <div class="output-file-desc">다문화 가정용 한·영·베트남어 병기 A4 인쇄 안내문</div>
-            </div>
+            <pre id="mod1" class="prompt-body compact">'결과_현장체험학습_가정통신문.hwpx'에서 참가비 무료랑 신청 마감일만 더 잘 보이게 강조하고, A4 1쪽에 딱 맞게 줄여서 새 파일로 저장해줘.</pre>
           </div>
 
           <div class="prompt-box">
             <div class="prompt-head">
-              <span class="prompt-label">프롬프트 3-A · 행정·학부모 안내 문서 3종 동시 생성</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt3a">프롬프트 복사</button>
+              <span class="prompt-label">수정 2 · 안내 문구 1줄 추가</span>
+              <button type="button" class="copy-btn" data-copy-target="mod2">복사</button>
             </div>
-            <pre id="prompt3a" class="prompt-body">'실습1_교무회의_거친메모.txt' 내용으로 ① 결재용 공문 기안문, ② e알리미용 짧은 안내 문자, ③ 다문화 가정용 한·영·베트남어 안내문 3가지를 각각 새 파일로 만들어줘.</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: Part 3 Demo B (NEIS Draft + Forbidden Word Check) -->
-      <section class="slide" data-section="Part 3" data-time="46~50분" data-title="[시연 B] 세특 초안 & 나이스 유의어 점검">
-        <div class="slide-kicker">PART 3 · 집중 시연 B <span class="time-tag">46~50분</span></div>
-        <h2 class="slide-title">관찰 메모 → 세특·행발 초안 작성 &amp; 나이스 기재 유의어 자동 점검</h2>
-        <p class="slide-lead">
-          10명 관찰 메모를 한꺼번에 읽고 명사형 초안 작성, 기재 유의어(교외상·학원·어학점수) 자동 검출·순화, 바이트 수 계산까지 표로 정리합니다.
-        </p>
-
-        <div class="split-45-55">
-          <div class="panel">
-            <div class="tab-bar" role="tablist" aria-label="기재 유의어 검출 사례 선택">
-              <button type="button" class="tab-btn active" data-neis="s02">이서연 (교외상)</button>
-              <button type="button" class="tab-btn" data-neis="s05">정도윤 (학원)</button>
-              <button type="button" class="tab-btn" data-neis="s08">윤지우 (어학점수)</button>
-            </div>
-            <div id="neisPreview" style="display:flex;flex-direction:column;gap:11px;"></div>
+            <pre id="mod2" class="prompt-body compact">방금 만든 가정통신문 마지막 표에 '멀미약은 출발 30분 전 미리 복용' 안내 한 줄만 추가해서 새 파일로 저장해줘.</pre>
           </div>
 
           <div class="prompt-box">
             <div class="prompt-head">
-              <span class="prompt-label">프롬프트 3-B · 세특 초안 &amp; 유의어 점검 리포트</span>
-              <button type="button" class="copy-btn" data-copy-target="prompt3b">프롬프트 복사</button>
+              <span class="prompt-label">수정 3 · 모바일 확인용 HTML 버전 동시 변환</span>
+              <button type="button" class="copy-btn" data-copy-target="mod3">복사</button>
             </div>
-            <pre id="prompt3b" class="prompt-body">'실습3_학생관찰메모.csv'를 읽고 학생별 나이스 세특·행발 초안을 만들어줘. 기재 유의어가 있으면 순화해서 따로 표시하고, 바이트 수와 복사 버튼이 있는 웹 점검표로 저장해줘.</pre>
+            <pre id="mod3" class="prompt-body compact">방금 만든 가정통신문 내용을 스마트폰에서도 보기 좋은 웹 문서(.html)로도 하나 더 만들어줘.</pre>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- SLIDE 12: CLAUDE.md Magic -->
-      <section class="slide" data-section="Part 3" data-time="50~53분" data-title="CLAUDE.md 우리 학교 문서 매뉴얼">
-        <div class="slide-kicker">PART 3 · CLAUDE CODE 핵심 차별화 <span class="time-tag">50~53분</span></div>
-        <h2 class="slide-title">매번 설명하지 않아도 양식을 지키는 비결: <code>CLAUDE.md</code></h2>
-        <p class="slide-lead">
-          폴더 안에 <code>CLAUDE.md</code> 파일을 두면, Claude Code가 폴더를 열자마자 가장 먼저 읽고 따르는 <strong>‘우리 학교·내 부서 전용 인수인계서’</strong>가 됩니다.
-        </p>
+      <aside class="notes">
+        <p>왼쪽 탭을 눌러 <strong>변환 전과 후</strong>를 비교해 보세요. 교무부 삼성드림클래스 안내가 2학년부 현장체험학습 안내로 깔끔하게 바뀌었고, 로고·표·직인은 그대로 살아 있습니다.</p>
+        <p>이제 오른쪽 수정 프롬프트 3개 중 원하는 하나만 골라 방금 대화창에 이어 넣어 보세요. <strong>1쪽 압축, 문구 추가, 모바일 웹 변환</strong>까지 말 한 줄로 다듬을 수 있습니다.</p>
+        <p><em>26분 마일스톤:</em> 티키타카 수정은 1회만 체험하고 바로 Part 2 엑셀 보고서로 넘어갑니다.</p>
+      </aside>
+    </section>
 
-        <div class="split-60-40">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">실습폴더_선생님배포용/CLAUDE.md (실제 적용 중)</span>
-              <button type="button" class="copy-btn" data-copy-target="claudeMdPrompt">맞춤 수정 프롬프트 복사</button>
+    <!-- ============ SLIDE 8: Part 2 Dirty Data Inspection ============ -->
+    <section class="slide" data-section="Part 2" data-time="26~29분" data-title="Part 2. 지저분한 수행평가·설문 원자료">
+      <div class="ws-kicker">PART 2 · 엑셀 → 보고서 문서 자동화 <span class="time-tag">26~29분</span></div>
+      <h2 class="ws-title">함수 하나 없이, 현실처럼 지저분한 45명 데이터 정리하기</h2>
+      <p class="ws-lead">
+        폴더 속 <code>실습2_수행평가_설문원자료.xlsx</code>(.csv)에는 학급 표기 오타, 단위 문자, 빈칸·결시·미제출, 그리고 주관식 건의사항 45건이 섞여 있습니다.
+      </p>
+
+      <table class="ws-table compact" style="margin-bottom:22px;" data-anim="fade-up">
+        <thead>
+          <tr>
+            <th>학번</th>
+            <th>성명</th>
+            <th>학급</th>
+            <th>탐구보고서(40)</th>
+            <th>모둠발표(30)</th>
+            <th>성찰일지(30)</th>
+            <th>만족도</th>
+            <th>수업건의사항(주관식)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>20103</td>
+            <td>박지훈</td>
+            <td class="cell-warn">2-1</td>
+            <td class="cell-warn">35점</td>
+            <td>27</td>
+            <td>26</td>
+            <td>5</td>
+            <td>예시 자료를 먼저 보여주셔서 보고서 쓰기가 쉬웠습니다.</td>
+          </tr>
+          <tr>
+            <td>20105</td>
+            <td>정도윤</td>
+            <td>2학년 1반</td>
+            <td class="cell-err">(빈칸)</td>
+            <td>22</td>
+            <td>24</td>
+            <td>3</td>
+            <td>마감 날짜를 까먹어서 못 냈어요. 알림장에 올려주세요.</td>
+          </tr>
+          <tr>
+            <td>20108</td>
+            <td>윤지우</td>
+            <td>2학년 1반</td>
+            <td>26</td>
+            <td class="cell-err">결시</td>
+            <td>21</td>
+            <td>3</td>
+            <td>발표 날 아파서 못 왔는데 재응시 일정을 알고 싶습니다.</td>
+          </tr>
+          <tr>
+            <td>20204</td>
+            <td>류도현</td>
+            <td class="cell-warn">2반</td>
+            <td>38</td>
+            <td>29</td>
+            <td>29</td>
+            <td>5</td>
+            <td>친구들과 협력해서 결과물을 만드니 뿌듯했습니다.</td>
+          </tr>
+          <tr>
+            <td>20205</td>
+            <td>전다은</td>
+            <td>2학년 2반</td>
+            <td class="cell-err">미제출</td>
+            <td>20</td>
+            <td>22</td>
+            <td>3</td>
+            <td>탐구 주제를 정하는 게 어려워 주제 예시가 더 필요해요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="ws-grid-3">
+        <div class="ws-card-soft" style="font-size:19.5px;line-height:1.52;">
+          <strong style="color:var(--warn);">① 표기·단위 오타</strong><br /><code>2-1</code>, <code>2반</code>, <code>35점</code>, <code>28점</code> 자동 통일
+        </div>
+        <div class="ws-card-soft" style="font-size:19.5px;line-height:1.52;">
+          <strong style="color:var(--bad);">② 결측·결시·미제출 5명</strong><br />0점 처리 + 재응시 명단 자동 추출
+        </div>
+        <div class="ws-card-soft" style="font-size:19.5px;line-height:1.52;">
+          <strong style="color:var(--accent);">③ 주관식 건의사항 45건</strong><br />긍정·개선·제안 3대 주제로 자동 요약
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>이제 후반전, 성적·설문 엑셀을 보고서 문서로 바꾸는 작업입니다. 실제 교무실에서 취합한 파일처럼 <strong><code>2-1</code>, <code>2반</code>, <code>35점</code>, 빈칸, 결시, 미제출</strong>이 골고루 섞여 있습니다.</p>
+        <p>맨 오른쪽엔 학생 주관식 건의사항 45건도 들어 있는데요. 이걸 <strong>엑셀 함수 하나 없이 10초 만에 정리하고</strong> 협의회·결재용 보고서까지 뽑아보겠습니다.</p>
+        <p><em>전환:</em> 다음 장으로 넘어가 새 세션을 열고 바로 실행해 봅니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 9: Part 2 Hands-on ② ============ -->
+    <section class="slide" data-section="Part 2" data-time="29~37분" data-title="[체험 ②] 엑셀 정리 & 보고서 프롬프트">
+      <div class="ws-kicker">PART 2 · 시연 + 체험 ② <span class="time-tag">29~37분</span></div>
+      <h2 class="ws-title">새 세션(<code>/clear</code>)을 열고 데이터 분석 · 보고서를 맡겨 보세요</h2>
+      <p class="ws-lead">
+        작업 주제가 바뀌었으니 <strong>새 세션(+)</strong>이나 <code>/clear</code>로 대화를 비운 뒤, 방금 설치한 파이썬으로 <strong>2-A(엑셀+보고서)</strong>를 실행하세요. (파이썬 설치가 막힌 PC만 2-B 사용)
+      </p>
+
+      <div class="tab-bar" role="tablist" aria-label="체험 2 프롬프트 선택">
+        <button type="button" class="tab-btn active" data-tab-group="p2" data-tab="p2a">2-A. 기본 풀버전 (엑셀 + A4 보고서)</button>
+        <button type="button" class="tab-btn" data-tab-group="p2" data-tab="p2b">2-B. 초안전 CSV 전용 (Python 없는 학교 PC)</button>
+      </div>
+
+      <div id="p2a" class="tab-pane active" data-pane-group="p2" data-anim="fade-up">
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 2-A · 정리 파일 + A4 분석 보고서 동시 생성</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt2a">프롬프트 복사</button>
+          </div>
+          <pre id="prompt2a" class="prompt-body">'실습2_수행평가_설문원자료.xlsx'의 오타와 빈칸을 정리해서 총점·등급과 반별 통계를 새 엑셀 파일로 저장하고, 주관식 건의사항 요약과 그래프가 들어간 보고서(결과_수행평가_분석리포트.html)도 만들어줘.</pre>
+        </div>
+      </div>
+
+      <div id="p2b" class="tab-pane" data-pane-group="p2">
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 2-B · 외부 프로그램 없이 100% 작동</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt2b">프롬프트 복사</button>
+          </div>
+          <pre id="prompt2b" class="prompt-body">파이썬 없이 '실습2_수행평가_설문원자료.csv'를 읽어서 오타·빈칸 정리와 총점·등급을 새 CSV로 저장하고, 그래프와 주관식 요약이 들어간 보고서(결과_수행평가_분석리포트.html)를 만들어줘.</pre>
+        </div>
+      </div>
+
+      <div class="callout good" style="margin-top:24px;">
+        <strong>왜 <code>/clear</code>를 먼저 치나요?</strong> 이전 한글 가정통신문 대화 기록을 비워 두면 AI가 헷갈리지 않고, Claude Pro 5시간 사용량도 2~3배 아낄 수 있습니다.
+      </div>
+
+      <aside class="notes">
+        <p>주제가 바뀌었으니 꼭 <strong>새 세션(<code>+</code>)</strong>을 열거나 <code>/clear</code>를 입력해 주세요. 이전 한글 작업과 섞이지 않고 Pro 사용량도 크게 아낍니다.</p>
+        <p><strong>프롬프트 2-A</strong>를 복사해 실행해 보시고, 만약 방화벽 등으로 파이썬 설치가 안 된 PC는 바로 옆 <strong>2-B(CSV 전용) 탭</strong>을 복사하시면 100% 성공합니다.</p>
+        <p><em>시연 포인트:</em> 강사 PC에서 정리된 새 엑셀 파일과 <code>결과_수행평가_분석리포트.html</code> 2개가 동시에 만들어지는 장면을 보여주세요.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 10: Part 2 Verified Report Preview ============ -->
+    <section class="slide" data-section="Part 2" data-time="37~41분" data-title="[결과 미리보기] 수행평가 분석 보고서">
+      <div class="ws-kicker">PART 2 · 실제 샘플 데이터 분석 결과 <span class="time-tag">37~41분</span></div>
+      <h2 class="ws-title">숫자 표가 10초 만에 협의회 · 결재 보고서로 바뀝니다</h2>
+      <p class="ws-lead">
+        <code>실습2_수행평가_설문원자료</code> 45명 데이터를 실제로 산출한 결과입니다. 브라우저에서 <kbd>Ctrl</kbd>+<kbd>P</kbd>를 누르면 A4 보고서로 바로 인쇄됩니다.
+      </p>
+
+      <div class="kpi-strip" data-anim="stagger-list">
+        <div class="kpi-cell">
+          <div class="kpi-label">전체 평균 (45명)</div>
+          <div class="kpi-val"><span class="counter" data-to="80.4" data-dec="1">80.4</span>점</div>
+          <div class="kpi-sub">3개 반 각 15명 기준</div>
+        </div>
+        <div class="kpi-cell is-accent">
+          <div class="kpi-label">최고 평균 학급</div>
+          <div class="kpi-val accent">2학년 3반</div>
+          <div class="kpi-sub">82.8점 (최고 97 / 최저 49)</div>
+        </div>
+        <div class="kpi-cell is-bad">
+          <div class="kpi-label">재응시·확인 필요</div>
+          <div class="kpi-val bad"><span class="counter" data-to="5" data-dec="0">5</span>명</div>
+          <div class="kpi-sub">빈칸 3 · 결시 1 · 미제출 1</div>
+        </div>
+        <div class="kpi-cell is-good">
+          <div class="kpi-label">평균 수업 만족도</div>
+          <div class="kpi-val good"><span class="counter" data-to="4.19" data-dec="2">4.19</span> / 5.0</div>
+          <div class="kpi-sub">응답 43명 (미응답 2명)</div>
+        </div>
+      </div>
+
+      <div class="ws-grid-2">
+        <div class="ws-card">
+          <h3>반별 평균 비교 &amp; 등급 분포 (실제 산출값)</h3>
+          <svg viewBox="0 0 520 176" width="100%" height="176" role="img" aria-label="반별 평균 비교: 1반 79.7점, 2반 78.7점, 3반 82.8점">
+            <line x1="112" y1="14" x2="112" y2="142" stroke="var(--border-strong)" stroke-width="1.5" />
+            <line x1="244" y1="14" x2="244" y2="142" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="376" y1="14" x2="376" y2="142" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+            <text x="100" y="42" text-anchor="end" font-size="16" font-weight="700" fill="var(--text-1)">2학년 1반</text>
+            <rect x="112" y="22" width="263" height="28" rx="6" fill="var(--text-3)" opacity="0.72" />
+            <text x="386" y="42" font-size="16" font-weight="700" fill="var(--text-1)">79.7점</text>
+            <text x="100" y="84" text-anchor="end" font-size="16" font-weight="700" fill="var(--text-1)">2학년 2반</text>
+            <rect x="112" y="64" width="260" height="28" rx="6" fill="var(--text-3)" opacity="0.72" />
+            <text x="383" y="84" font-size="16" font-weight="700" fill="var(--text-1)">78.7점</text>
+            <text x="100" y="126" text-anchor="end" font-size="16" font-weight="800" fill="var(--accent)">2학년 3반</text>
+            <rect x="112" y="106" width="273" height="28" rx="6" fill="var(--accent)" />
+            <text x="396" y="126" font-size="16" font-weight="800" fill="var(--accent)">82.8점</text>
+            <text x="112" y="166" font-size="14" fill="var(--text-3)">0</text>
+            <text x="244" y="166" text-anchor="middle" font-size="14" fill="var(--text-3)">40</text>
+            <text x="376" y="166" text-anchor="middle" font-size="14" fill="var(--text-3)">80</text>
+            <text x="454" y="166" text-anchor="end" font-size="14" fill="var(--text-3)">100점</text>
+          </svg>
+          <div class="btn-row" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums;">
+            <span class="badge-good">A (90+) 16명 · 35.6%</span>
+            <span class="badge-neutral">B 12명 · 26.7%</span>
+            <span class="badge-warn">C 8명 · 17.8%</span>
+            <span class="badge-bad">D (&lt;70) 9명 · 20.0%</span>
+          </div>
+        </div>
+
+        <div class="ws-card ws-col-stack" style="gap:16px;">
+          <div>
+            <h3 style="margin-bottom:10px;">재응시 · 확인 필요 명단 (5명)</h3>
+            <div style="font-size:18.5px;line-height:1.68;color:var(--text-2);font-variant-numeric:tabular-nums;">
+              <strong style="color:var(--text-1);">20105 정도윤</strong>(1반·탐구보고서 빈칸) ·
+              <strong style="color:var(--text-1);">20108 윤지우</strong>(1반·모둠발표 결시) ·
+              <strong style="color:var(--text-1);">20205 전다은</strong>(2반·탐구보고서 미제출) ·
+              <strong style="color:var(--text-1);">20208 문연우</strong>(2반·성찰일지 빈칸) ·
+              <strong style="color:var(--text-1);">20307 주지안</strong>(3반·탐구보고서 빈칸)
             </div>
-            <pre class="prompt-body mono"># 영서중학교 교사 문서 업무 기본 규칙 (CLAUDE.md)
+          </div>
+          <div style="padding-top:16px;border-top:1px solid var(--border);">
+            <h3 style="margin-bottom:10px;">주관식 건의사항 3대 요약</h3>
+            <ul style="margin:0;padding-left:24px;font-size:19px;line-height:1.62;color:var(--text-2);">
+              <li><strong style="color:var(--text-1);">긍정:</strong> 모둠 토론·실험·활동지 중심 참여형 수업 만족도 높음</li>
+              <li><strong style="color:var(--text-1);">개선 요청:</strong> 보고서 작성 시간 여유 확보 및 채점 기준·예시 사전 안내</li>
+              <li><strong style="color:var(--text-1);">수업 제안:</strong> 시각 자료·정리 확인 문제 확대 희망</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>폴더에 생긴 <code>결과_수행평가_분석리포트.html</code>을 열어보세요. 45명 전체 평균 <strong>80.4점</strong>, 최고 평균 <strong>2학년 3반 82.8점</strong>, 재응시 확인 필요 <strong>5명</strong>, 만족도 <strong>4.19점</strong>과 주관식 3대 요약까지 한눈에 나옵니다.</p>
+        <p><em>강력한 시연 팁:</em> 브라우저에서 <code>Ctrl+P</code> 인쇄 미리보기를 5초만 띄워 보여주세요. A4 보고서로 깔끔하게 떨어지는 장면을 보면 선생님들 만족도가 확 올라갑니다.</p>
+        <p><em>41분 마일스톤:</em> 여기까지로 전원 체험 2회가 끝났습니다. 지금부터 Part 3는 속도감 있는 라이브 시연으로 보여드립니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 11: Part 3 Demo A (Multi Admin Docs) ============ -->
+    <section class="slide" data-section="Part 3" data-time="41~46분" data-title="[시연 A] 메모 1개 → 공문·문자·다국어 3종">
+      <div class="ws-kicker">PART 3 · 집중 시연 A <span class="time-tag">41~46분</span></div>
+      <h2 class="ws-title">같은 회의 메모 1개로 공문 · e알리미 · 다국어 안내문 동시 생성</h2>
+      <p class="ws-lead">
+        한글 가정통신문을 만들고 난 뒤, 같은 메모 파일로 결재용 공문과 학부모 안내 문자, 다문화 가정용 안내문까지 <strong>파일 3개를 한꺼번에</strong> 뽑습니다.
+      </p>
+
+      <div class="ws-split-45-55">
+        <div class="ws-col-stack" data-anim="stagger-list">
+          <div class="ws-card-soft" style="font-size:18.5px;line-height:1.55;">
+            <div style="font-family:var(--ws-mono);font-size:15.5px;font-weight:700;color:var(--accent);margin-bottom:6px;">입력 파일 · 실습1_교무회의_거친메모.txt</div>
+            영서중 2학년 현장체험학습 · 국립과천과학관+서울대공원 · 참가비 전액 무료 · 대체식/알레르기 · 사전 안전교육 1시간 · 미참여 도서관 지도
+          </div>
+          <div class="output-file">
+            <div class="output-file-name">1. 결과_공문기안문_초안.md</div>
+            <div class="output-file-desc">내부 결재용 목적·일정표·안전교육 1시간·전세버스 점검 반영</div>
+          </div>
+          <div class="output-file">
+            <div class="output-file-name">2. 결과_학부모문자_e알리미.txt</div>
+            <div class="output-file-desc">e알리미·문자 복붙용 350자 이내 핵심 요약</div>
+          </div>
+          <div class="output-file">
+            <div class="output-file-name">3. 결과_다국어_가정통신문.html</div>
+            <div class="output-file-desc">다문화 가정용 한·영·베트남어 병기 A4 인쇄 안내문</div>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 3-A · 행정·학부모 안내 문서 3종 동시 생성</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt3a">프롬프트 복사</button>
+          </div>
+          <pre id="prompt3a" class="prompt-body">'실습1_교무회의_거친메모.txt' 내용으로 ① 결재용 공문 기안문, ② e알리미용 짧은 안내 문자, ③ 다문화 가정용 한·영·베트남어 안내문 3가지를 각각 새 파일로 만들어줘.</pre>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>41분부터는 속도감 있게 라이브 시연으로 보여드립니다. 프롬프트는 웹 핸드아웃에 다 들어 있으니 눈으로 흐름을 편하게 봐주세요.</p>
+        <p>아까 한글 가정통신문 만들 때 썼던 똑같은 회의 메모로, <strong>결재 공문 + e알리미 문자 + 다문화 가정용 한·영·베트남어 안내문</strong>까지 파일 3개를 한꺼번에 생성합니다.</p>
+        <p><em>강조 포인트:</em> 탐색기에 파일 3개가 동시에 뚝딱 생기는 장면이 웹 챗봇과의 결정적 차이입니다. 공문도 학교 <code>.hwpx</code> 공문 양식에 똑같이 넣을 수 있습니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 12: Part 3 Demo B (NEIS Draft + Inspector) ============ -->
+    <section class="slide" data-section="Part 3" data-time="46~50분" data-title="[시연 B] 세특 초안 & 나이스 유의어 점검">
+      <div class="ws-kicker">PART 3 · 집중 시연 B <span class="time-tag">46~50분</span></div>
+      <h2 class="ws-title">관찰 메모 → 세특·행발 초안 작성 &amp; 나이스 기재 유의어 자동 점검</h2>
+      <p class="ws-lead">
+        10명 관찰 메모를 한꺼번에 읽고 명사형 초안 작성, 기재 유의어(교외상·학원·어학점수) 자동 검출·순화, 바이트 수 계산까지 표로 정리합니다.
+      </p>
+
+      <div class="ws-split-45-55">
+        <div class="ws-card">
+          <div class="tab-bar" role="tablist" aria-label="기재 유의어 검출 사례 선택">
+            <button type="button" class="tab-btn active" data-neis="s02">이서연 (교외상)</button>
+            <button type="button" class="tab-btn" data-neis="s05">정도윤 (학원)</button>
+            <button type="button" class="tab-btn" data-neis="s08">윤지우 (어학점수)</button>
+          </div>
+          <div id="neisPreview" class="ws-col-stack" style="gap:16px;"></div>
+        </div>
+
+        <div class="prompt-box" data-anim="fade-up">
+          <div class="prompt-head">
+            <span class="prompt-label">프롬프트 3-B · 세특 초안 &amp; 유의어 점검 리포트</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt3b">프롬프트 복사</button>
+          </div>
+          <pre id="prompt3b" class="prompt-body">'실습3_학생관찰메모.csv'를 읽고 학생별 나이스 세특·행발 초안을 만들어줘. 기재 유의어가 있으면 순화해서 따로 표시하고, 바이트 수와 복사 버튼이 있는 웹 점검표로 저장해줘.</pre>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>학기말 세특·행발 작성 시 가장 유용한 활용법입니다. 10명 관찰 메모를 통째로 읽혀 명사형 초안을 뽑고, <strong>교외 경시대회 수상·학원·TOEFL 점수</strong> 같은 기재 유의어를 자동 검출해 순화합니다.</p>
+        <p><em>화면 시연:</em> 왼쪽 <code>이서연</code>, <code>정도윤</code>, <code>윤지우</code> 탭을 차례로 클릭해 빨간 밑줄 검출과 순화 문장, 바이트 수 계산을 보여주세요.</p>
+        <p><em>전환:</em> 그런데 오늘 프롬프트가 다 한두 문장인데 왜 이렇게 찰떡같이 알아들었을까요? 다음 장에서 그 비밀을 공개합니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 13: CLAUDE.md Magic ============ -->
+    <section class="slide" data-section="Part 3" data-time="50~53분" data-title="CLAUDE.md 우리 학교 문서 매뉴얼">
+      <div class="ws-kicker">PART 3 · CLAUDE CODE 핵심 차별화 <span class="time-tag">50~53분</span></div>
+      <h2 class="ws-title">매번 설명하지 않아도 양식을 지키는 비결: <code>CLAUDE.md</code></h2>
+      <p class="ws-lead">
+        폴더 안에 <code>CLAUDE.md</code> 파일을 두면, Claude Code가 폴더를 열자마자 가장 먼저 읽고 따르는 <strong>‘우리 학교·내 부서 전용 인수인계서’</strong>가 됩니다.
+      </p>
+
+      <div class="ws-split-60-40">
+        <div class="prompt-box" data-anim="fade-up">
+          <div class="prompt-head">
+            <span class="prompt-label">실습폴더_선생님배포용/CLAUDE.md (실제 적용 중)</span>
+            <button type="button" class="copy-btn" data-copy-target="claudeMdPrompt">맞춤 수정 프롬프트 복사</button>
+          </div>
+          <pre class="prompt-body mono"># 영서중학교 교사 문서 업무 기본 규칙 (CLAUDE.md)
 
 1. 언어 및 안내 어조
 - 모든 답변과 생성 문서는 자연스럽고 정중한 한국어로 작성.
@@ -1040,672 +762,359 @@
 - 보고서·활동지는 오프라인 단일 HTML + A4 인쇄 대응.
 - 세특 초안 시 교외상·학원·공인어학점수 자동 순화 및 표시.
 - GitHub 웹 공개 요청 시 gh 연동 및 GitHub Pages 자동 배포.</pre>
-            <textarea id="claudeMdPrompt" hidden>나는 영서중 수학 교사고 2학년 담임이야. 'CLAUDE.md'를 내 업무 스타일에 맞게 고쳐줘.</textarea>
-          </div>
-
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">교무실 활용 아이디어</h3>
-            <ul class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div><strong>부서별 폴더 운영:</strong> 교무부·연구부·학년부 폴더마다 자주 쓰는 <code>.hwpx</code> 양식과 <code>CLAUDE.md</code>를 함께 보관</div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div><strong>교과별 문체 고정:</strong> 수학·국어·과학 등 내 과목 활동지 구성과 채점 기준 형식을 한 번만 기록</div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div><strong>말로 업데이트:</strong> 문법을 외울 필요 없이 “<code>CLAUDE.md</code>에 우리 반 규칙 추가해줘”로 수정</div>
-              </li>
-            </ul>
-          </div>
+          <textarea id="claudeMdPrompt" hidden>나는 영서중 수학 교사고 2학년 담임이야. 'CLAUDE.md'를 내 업무 스타일에 맞게 고쳐줘.</textarea>
         </div>
-      </section>
 
-      <!-- SLIDE 14: GitHub Account Link & Web Page Publishing -->
-      <section class="slide" data-section="Part 3" data-time="53~56분" data-title="[시연 C] GitHub 연동으로 웹페이지 올리기">
-        <div class="slide-kicker">PART 3 · 집중 시연 C <span class="time-tag">53~56분</span></div>
-        <h2 class="slide-title">만든 HTML 안내문·자료집, GitHub 연동으로 웹페이지에 무료 공개</h2>
-        <p class="slide-lead">
-          파일을 일일이 첨부하는 대신, <strong>GitHub 계정과 한 번만 연동</strong>해 두면 만든 HTML 문서를 말 한마디로 무료 웹페이지(<code>GitHub Pages</code>)에 올려 <strong>URL 링크 하나</strong>로 학부모·학생과 공유할 수 있습니다.
-        </p>
+        <div class="ws-card">
+          <h3>교무실 활용 아이디어</h3>
+          <ul class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><strong>부서별 폴더 운영:</strong> 교무부·연구부·학년부 폴더마다 자주 쓰는 <code>.hwpx</code> 양식과 <code>CLAUDE.md</code>를 함께 보관</div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><strong>교과별 문체 고정:</strong> 수학·국어·과학 등 내 과목 활동지 구성과 채점 기준 형식을 한 번만 기록</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><strong>말로 업데이트:</strong> 문법을 외울 필요 없이 “<code>CLAUDE.md</code>에 우리 반 규칙 추가해줘”로 수정</div>
+            </li>
+          </ul>
+        </div>
+      </div>
 
-        <div class="split-60-40">
-          <div>
-            <div class="tab-bar" role="tablist" aria-label="GitHub 웹페이지 배포 단계 선택">
-              <button type="button" class="tab-btn active" data-tab-group="gh" data-tab="gh1">1단계 · GitHub 계정 연동 (최초 1회)</button>
-              <button type="button" class="tab-btn" data-tab-group="gh" data-tab="gh2">2단계 · 웹페이지 무료 배포 &amp; 주소 받기</button>
-            </div>
+      <aside class="notes">
+        <p>오늘 실습 프롬프트가 딱 한두 문장밖에 안 됐는데도 로고 안 깨지고, 원본 안 덮어쓰고, A4 인쇄까지 딱 맞게 나와서 신기하셨죠?</p>
+        <p>비밀이 바로 폴더 안 <strong><code>CLAUDE.md</code> 파일</strong>입니다. 복잡한 세부 규칙은 여기에 한 번만 넣어두면, 선생님은 평소 말하듯 짧게 한 줄만 시키셔도 완벽하게 처리합니다.</p>
+        <p><em>예상 질문:</em> 직접 코딩하듯 써야 하나요? → 아니요! “나는 영서중 수학 교사야. 내 업무에 맞게 고쳐줘”라고 말로 시키면 됩니다.</p>
+      </aside>
+    </section>
 
-            <div id="gh1" class="tab-pane active" data-pane-group="gh">
-              <div class="prompt-box">
-                <div class="prompt-head">
-                  <span class="prompt-label">프롬프트 3-C · GitHub CLI(gh) 설치 &amp; 브라우저 로그인</span>
-                  <button type="button" class="copy-btn" data-copy-target="promptGh1">프롬프트 복사</button>
-                </div>
-                <pre id="promptGh1" class="prompt-body">내 GitHub 계정이 연결되어 있는지 확인하고, 안 되어 있으면 필요한 도구 설치랑 브라우저 로그인까지 도와줘.</pre>
+    <!-- ============ SLIDE 14: Part 3 Demo C (GitHub Pages Publishing) ============ -->
+    <section class="slide" data-section="Part 3" data-time="53~56분" data-title="[시연 C] GitHub 연동으로 웹페이지 올리기">
+      <div class="ws-kicker">PART 3 · 집중 시연 C <span class="time-tag">53~56분</span></div>
+      <h2 class="ws-title">만든 HTML 안내문·자료집, GitHub 연동으로 웹페이지에 무료 공개</h2>
+      <p class="ws-lead">
+        파일을 일일이 첨부하는 대신, <strong>GitHub 계정과 한 번만 연동</strong>해 두면 만든 HTML 문서를 말 한마디로 무료 웹페이지(<code>GitHub Pages</code>)에 올려 <strong>URL 링크 하나</strong>로 학부모·학생과 공유할 수 있습니다.
+      </p>
+
+      <div class="ws-split-60-40">
+        <div>
+          <div class="tab-bar" role="tablist" aria-label="GitHub 웹페이지 배포 단계 선택">
+            <button type="button" class="tab-btn active" data-tab-group="gh" data-tab="gh1">1단계 · GitHub 계정 연동 (최초 1회)</button>
+            <button type="button" class="tab-btn" data-tab-group="gh" data-tab="gh2">2단계 · 웹페이지 무료 배포 &amp; 주소 받기</button>
+          </div>
+
+          <div id="gh1" class="tab-pane active" data-pane-group="gh" data-anim="fade-up">
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span class="prompt-label">프롬프트 3-C · GitHub CLI(gh) 설치 &amp; 브라우저 로그인</span>
+                <button type="button" class="copy-btn" data-copy-target="promptGh1">프롬프트 복사</button>
               </div>
-            </div>
-
-            <div id="gh2" class="tab-pane" data-pane-group="gh">
-              <div class="prompt-box">
-                <div class="prompt-head">
-                  <span class="prompt-label">프롬프트 3-D · 새 저장소 생성 + GitHub Pages 웹주소 공개</span>
-                  <button type="button" class="copy-btn" data-copy-target="promptGh2">프롬프트 복사</button>
-                </div>
-                <pre id="promptGh2" class="prompt-body">방금 만든 '결과_다국어_가정통신문.html'을 내 GitHub에 새 공개 저장소로 올리고, 누구나 링크로 바로 볼 수 있게 웹페이지(GitHub Pages) 주소를 만들어줘.</pre>
-              </div>
+              <pre id="promptGh1" class="prompt-body">내 GitHub 계정이 연결되어 있는지 확인하고, 안 되어 있으면 필요한 도구 설치랑 브라우저 로그인까지 도와줘.</pre>
             </div>
           </div>
 
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">교무실 웹 배포 3단계 흐름</h3>
-            <ol class="step-list">
-              <li>
-                <span class="step-num">1</span>
-                <div><strong>최초 1회 연동:</strong> GitHub 무료 계정 가입 후 브라우저 로그인 승인 클릭으로 끝</div>
-              </li>
-              <li>
-                <span class="step-num">2</span>
-                <div><strong>말로 저장소 생성·공개:</strong> Git 명령어 없이 레포 생성·업로드·Pages 켜기 자동 완료</div>
-              </li>
-              <li>
-                <span class="step-num">3</span>
-                <div><strong>수정도 한 줄로 갱신:</strong> “날짜 고쳐서 GitHub에 다시 올려줘” → 같은 링크가 30초 만에 최신화</div>
-              </li>
-            </ol>
-            <div class="callout safe" style="margin-top:12px;">
-              <strong>실제 활용 사례:</strong> 지금 보고 계신 <strong>이 연수 슬라이드와 자료 받기 페이지</strong>도 바로 이 방식으로 GitHub Pages에 올려져 있습니다.
+          <div id="gh2" class="tab-pane" data-pane-group="gh">
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span class="prompt-label">프롬프트 3-D · 새 저장소 생성 + GitHub Pages 웹주소 공개</span>
+                <button type="button" class="copy-btn" data-copy-target="promptGh2">프롬프트 복사</button>
+              </div>
+              <pre id="promptGh2" class="prompt-body">방금 만든 '결과_다국어_가정통신문.html'을 내 GitHub에 새 공개 저장소로 올리고, 누구나 링크로 바로 볼 수 있게 웹페이지(GitHub Pages) 주소를 만들어줘.</pre>
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- SLIDE 14: 4 Bonus Document Prompts -->
-      <section class="slide" data-section="Outro" data-time="56~58분" data-title="교무실 문서 작업 응용 프롬프트 4종">
-        <div class="slide-kicker">OUTRO · 내일 바로 쓰는 응용 <span class="time-tag">56~58분</span></div>
-        <h2 class="slide-title">가정통신문 외에 바로 써먹는 교무실 문서 응용 4종</h2>
-        <p class="slide-lead">
-          괄호 <code>[ ]</code> 안의 파일명과 과목만 바꿔서 내일 업무에 바로 활용해 보세요.
-        </p>
-
-        <div class="grid-2">
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">응용 1 · 수행평가 활동지 + 루브릭 A4 세트</span>
-              <button type="button" class="copy-btn" data-copy-target="bonus1">복사</button>
-            </div>
-            <pre id="bonus1" class="prompt-body">중학교 2학년 국어 '매체 비평 글쓰기' 수행평가 채점 기준표와 A4 활동지를 인쇄용 웹 문서로 만들어줘.</pre>
-          </div>
-
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">응용 2 · 작년 한글(.hwpx) 계획서 올해 내용으로 갱신</span>
-              <button type="button" class="copy-btn" data-copy-target="bonus2">복사</button>
-            </div>
-            <pre id="bonus2" class="prompt-body">'작년_운영계획서.hwpx' 양식은 그대로 두고, '올해_일정메모.txt' 내용으로 바꿔서 새 한글 파일로 저장해줘.</pre>
-          </div>
-
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">응용 3 · 복잡한 교무실 폴더 정리 계획 세우기 (/plan)</span>
-              <button type="button" class="copy-btn" data-copy-target="bonus3">복사</button>
-            </div>
-            <pre id="bonus3" class="prompt-body">/plan 이 폴더 파일들을 업무별 하위 폴더로 정리하는 계획만 먼저 표로 보여줘.</pre>
-          </div>
-
-          <div class="prompt-box">
-            <div class="prompt-head">
-              <span class="prompt-label">응용 4 · 학부모 상담용 개별 피드백 카드 자동 생성</span>
-              <button type="button" class="copy-btn" data-copy-target="bonus4">복사</button>
-            </div>
-            <pre id="bonus4" class="prompt-body">방금 정리한 수행평가 점수로 학생별 강점·보완점이 담긴 학부모 상담용 카드를 웹 문서로 만들어줘.</pre>
+        <div class="ws-card">
+          <h3>교무실 웹 배포 3단계 흐름</h3>
+          <ol class="step-list">
+            <li>
+              <span class="step-num">1</span>
+              <div><strong>최초 1회 연동:</strong> GitHub 무료 계정 가입 후 브라우저 로그인 승인 클릭으로 끝</div>
+            </li>
+            <li>
+              <span class="step-num">2</span>
+              <div><strong>말로 저장소 생성·공개:</strong> Git 명령어 없이 레포 생성·업로드·Pages 켜기 자동 완료</div>
+            </li>
+            <li>
+              <span class="step-num">3</span>
+              <div><strong>수정도 한 줄로 갱신:</strong> “날짜 고쳐서 GitHub에 다시 올려줘” → 같은 링크가 30초 만에 최신화</div>
+            </li>
+          </ol>
+          <div class="callout good" style="margin-top:20px;">
+            <strong>실제 활용 사례:</strong> 지금 보고 계신 <strong>이 연수 슬라이드와 자료 받기 페이지</strong>도 바로 이 방식으로 GitHub Pages에 올려져 있습니다.
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- SLIDE 15: Closing & Q&A -->
-      <section class="slide" data-section="Outro" data-time="58~60분" data-title="마무리 & 자주 묻는 질문 (Q&A)">
-        <div class="slide-kicker">OUTRO · Q&amp;A 및 마무리 <span class="time-tag">58~60분</span></div>
-        <h2 class="slide-title">내일 교무실에서 기존 <code>.hwpx</code> 문서 하나만 먼저 바꿔 보세요</h2>
-        <p class="slide-lead">
-          배포해 드린 영서중 가정통신문 양식과 프롬프트 키트는 이 페이지에서 언제든 다시 내려받아 활용하실 수 있습니다.
-        </p>
+      <aside class="notes">
+        <p>마지막 시연은 선생님들이 가장 신기해하시는 기능입니다. 방금 만든 다국어 가정통신문이나 수업 자료 HTML을 첨부파일 대신 <strong>내 GitHub 계정에 연동해 무료 웹페이지 링크</strong>로 공개하는 방법입니다.</p>
+        <p>Git 명령어는 몰라도 됩니다. 1단계로 브라우저 로그인을 한 번만 연결해 두면, 2단계 프롬프트 한 줄로 저장소 생성부터 웹 주소 발급까지 끝납니다.</p>
+        <p><em>강력한 한 마디:</em> 브라우저 주소창을 가리키며 <strong>“지금 선생님들이 보고 자료를 내려받으신 이 연수 사이트 자체도 똑같은 방식으로 GitHub Pages에 올려둔 것입니다!”</strong>라고 연결해 주세요.</p>
+      </aside>
+    </section>
 
-        <div class="grid-2">
-          <div class="panel">
-            <h3 style="margin:0 0 11px;font-size:15.5px;">자주 묻는 질문 3가지</h3>
-            <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:1.55;">
-              <div>
-                <strong>Q. 예전 <code>.hwp</code> 파일만 있을 때는 어떻게 하나요?</strong><br />
-                <span style="color:var(--ink-2);">한글에서 <strong>[파일 → 다른 이름으로 저장 → HWPX 문서(<code>.hwpx</code>)]</strong>로 3초만 변환하시면 오늘 실습과 똑같이 수정할 수 있습니다.</span>
-              </div>
-              <div>
-                <strong>Q. 수정한 <code>.hwpx</code>가 2쪽으로 살짝 넘어가면 어떡하죠?</strong><br />
-                <span style="color:var(--ink-2);">한글에서 창을 닫고 “2쪽으로 2줄 넘어가. 문장 길이를 조금 줄여서 A4 1쪽에 딱 맞춰줘”라고 말하면 바로 압축해 줍니다.</span>
-              </div>
-              <div>
-                <strong>Q. Pro 계정 5시간 한도가 뜨면 어떡하나요?</strong><br />
-                <span style="color:var(--ink-2);">5시간마다 초기화됩니다. 작업 주제가 바뀔 때마다 <code>/clear</code>로 새 세션을 여는 습관만 들여도 사용량을 2~3배 아낄 수 있습니다.</span>
-              </div>
-            </div>
+    <!-- ============ SLIDE 15: Outro 4 Bonus Prompts ============ -->
+    <section class="slide" data-section="Outro" data-time="56~58분" data-title="교무실 문서 작업 응용 프롬프트 4종">
+      <div class="ws-kicker">OUTRO · 내일 바로 쓰는 응용 <span class="time-tag">56~58분</span></div>
+      <h2 class="ws-title">가정통신문 외에 바로 써먹는 교무실 문서 응용 4종</h2>
+      <p class="ws-lead">
+        파일명과 과목만 바꿔서 내일 교무실 업무에 바로 활용해 보세요. 모두 원클릭으로 복사할 수 있습니다.
+      </p>
+
+      <div class="ws-grid-2" data-anim="stagger-list">
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">응용 1 · 수행평가 활동지 + 루브릭 A4 세트</span>
+            <button type="button" class="copy-btn" data-copy-target="bonus1">복사</button>
           </div>
+          <pre id="bonus1" class="prompt-body compact">중학교 2학년 국어 '매체 비평 글쓰기' 수행평가 채점 기준표와 A4 활동지를 인쇄용 웹 문서로 만들어줘.</pre>
+        </div>
 
-          <div class="panel-subtle" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">응용 2 · 작년 한글(.hwpx) 계획서 올해 내용으로 갱신</span>
+            <button type="button" class="copy-btn" data-copy-target="bonus2">복사</button>
+          </div>
+          <pre id="bonus2" class="prompt-body compact">'작년_운영계획서.hwpx' 양식은 그대로 두고, '올해_일정메모.txt' 내용으로 바꿔서 새 한글 파일로 저장해줘.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">응용 3 · 복잡한 교무실 폴더 정리 계획 세우기 (/plan)</span>
+            <button type="button" class="copy-btn" data-copy-target="bonus3">복사</button>
+          </div>
+          <pre id="bonus3" class="prompt-body compact">/plan 이 폴더 파일들을 업무별 하위 폴더로 정리하는 계획만 먼저 표로 보여줘.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span class="prompt-label">응용 4 · 학부모 상담용 개별 피드백 카드 자동 생성</span>
+            <button type="button" class="copy-btn" data-copy-target="bonus4">복사</button>
+          </div>
+          <pre id="bonus4" class="prompt-body compact">방금 정리한 수행평가 점수로 학생별 강점·보완점이 담긴 학부모 상담용 카드를 웹 문서로 만들어줘.</pre>
+        </div>
+      </div>
+
+      <aside class="notes">
+        <p>가정통신문과 보고서 외에도 내일 바로 써보실 수 있는 응용 4가지를 담아 두었습니다.</p>
+        <p><strong>수행평가 활동지+루브릭</strong>, <strong>작년 <code>.hwpx</code> 운영계획서 올해 일정으로 갈아끼우기</strong>, <strong><code>/plan</code>으로 복잡한 폴더 정리 계획 먼저 보기</strong>, <strong>개별 상담 피드백 카드</strong>까지 웹 핸드아웃과 프롬프트 키트에 전부 들어 있습니다.</p>
+        <p><em>전환:</em> 이제 마지막 장에서 자주 묻는 질문 3가지를 정리하고 Q&amp;A로 마무리하겠습니다.</p>
+      </aside>
+    </section>
+
+    <!-- ============ SLIDE 16: Closing & Q&A ============ -->
+    <section class="slide" data-section="Outro" data-time="58~60분" data-title="마무리 & 자주 묻는 질문 (Q&A)">
+      <div class="ws-kicker">OUTRO · Q&amp;A 및 마무리 <span class="time-tag">58~60분</span></div>
+      <h2 class="ws-title">내일 교무실에서 기존 <code>.hwpx</code> 문서 하나만 먼저 바꿔 보세요</h2>
+      <p class="ws-lead">
+        배포해 드린 영서중 가정통신문 양식과 프롬프트 키트는 이 페이지에서 언제든 다시 내려받아 활용하실 수 있습니다.
+      </p>
+
+      <div class="ws-grid-2">
+        <div class="ws-card">
+          <h3>자주 묻는 질문 3가지</h3>
+          <div class="ws-col-stack" style="gap:18px;font-size:19.5px;line-height:1.58;">
             <div>
-              <h3 style="margin:0 0 10px;font-size:15.5px;">바로 내려받는 연수 배포 패키지</h3>
-              <div class="pack-links">
-                <div class="pack-link-item">
-                  <div><strong>실습폴더_선생님배포용.zip</strong><div style="font-size:12px;color:var(--ink-3);">영서중 가정통신문(.hwpx) + CLAUDE.md + 샘플 전체</div></div>
-                  <a class="dl-small-btn primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">다운로드</a>
-                </div>
-                <div class="pack-link-item">
-                  <div><strong>웹 핸드아웃 (설치·치트시트·프롬프트)</strong><div style="font-size:12px;color:var(--ink-3);">원클릭 복사 · A4 인쇄 지원</div></div>
-                  <a class="dl-small-btn" href="./practice_guide.html" target="_blank" rel="noopener">열기</a>
-                </div>
-                <div class="pack-link-item">
-                  <div><strong>개별 실습 파일 &amp; 마크다운 원문</strong><div style="font-size:12px;color:var(--ink-3);">ZIP 차단 시 개별 다운로드 가능</div></div>
-                  <button type="button" class="dl-small-btn" data-open-downloads>목록 보기</button>
-                </div>
-              </div>
+              <strong>Q. 예전 <code>.hwp</code> 파일만 있을 때는 어떻게 하나요?</strong><br />
+              <span style="color:var(--text-2);">한글에서 <strong>[파일 → 다른 이름으로 저장 → HWPX 문서(<code>.hwpx</code>)]</strong>로 3초만 변환하시면 오늘 실습과 똑같이 수정할 수 있습니다.</span>
             </div>
-            <div class="callout" style="margin:0;">
-              <strong>경청해 주셔서 감사합니다.</strong><br />
-              바로 적용해 보고 싶은 문서 양식이나 업무가 있으면 편하게 질문해 주세요.
+            <div>
+              <strong>Q. 수정한 <code>.hwpx</code>가 2쪽으로 살짝 넘어가면 어떡하죠?</strong><br />
+              <span style="color:var(--text-2);">한글에서 창을 닫고 “2쪽으로 2줄 넘어가. 문장 길이를 조금 줄여서 A4 1쪽에 딱 맞춰줘”라고 말하면 바로 압축해 줍니다.</span>
+            </div>
+            <div>
+              <strong>Q. Pro 계정 5시간 한도가 뜨면 어떡하나요?</strong><br />
+              <span style="color:var(--text-2);">5시간마다 초기화됩니다. 작업 주제가 바뀔 때마다 <code>/clear</code>로 새 세션을 여는 습관만 들여도 사용량을 2~3배 아낄 수 있습니다.</span>
             </div>
           </div>
         </div>
-      </section>
 
-    </main>
-
-    <!-- Bottom Bar -->
-    <footer class="bottombar">
-      <div class="progress-track" id="progressTrack" title="클릭해 원하는 슬라이드로 이동">
-        <div class="progress-fill" id="progressFill" style="width:6.25%;"></div>
+        <div class="ws-card-soft" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+          <div>
+            <h3>바로 내려받는 연수 배포 패키지</h3>
+            <div class="ws-col-stack" style="gap:12px;">
+              <div class="pack-link-item">
+                <div>
+                  <strong>실습폴더_선생님배포용.zip</strong>
+                  <div style="font-size:16px;color:var(--text-2);margin-top:2px;">영서중 가정통신문(.hwpx) + CLAUDE.md + 샘플 전체</div>
+                </div>
+                <a class="ws-btn sm primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">다운로드</a>
+              </div>
+              <div class="pack-link-item">
+                <div>
+                  <strong>웹 핸드아웃 (설치·치트시트·프롬프트)</strong>
+                  <div style="font-size:16px;color:var(--text-2);margin-top:2px;">원클릭 복사 · A4 인쇄 지원</div>
+                </div>
+                <a class="ws-btn sm" href="./practice_guide.html" target="_blank" rel="noopener">열기</a>
+              </div>
+              <div class="pack-link-item">
+                <div>
+                  <strong>개별 실습 파일 &amp; 마크다운 원문</strong>
+                  <div style="font-size:16px;color:var(--text-2);margin-top:2px;">ZIP 차단 시 개별 다운로드 가능</div>
+                </div>
+                <button type="button" class="ws-btn sm" data-open-downloads>목록 보기</button>
+              </div>
+            </div>
+          </div>
+          <div class="callout" style="margin:0;">
+            <strong>경청해 주셔서 감사합니다.</strong><br />
+            바로 적용해 보고 싶은 문서 양식이나 업무가 있으면 편하게 질문해 주세요.
+          </div>
+        </div>
       </div>
 
-      <div class="shortcut-hint" aria-label="키보드 단축키 안내">
-        <span><kbd>←</kbd> <kbd>→</kbd> 이동</span>
-        <span><kbd>D</kbd> 자료 받기</span>
-        <span><kbd>N</kbd> 강사 대본</span>
-        <span><kbd>G</kbd> 목차</span>
-        <span><kbd>F</kbd> 전체화면</span>
-      </div>
+      <aside class="notes">
+        <p>1시간 동안 우리 학교 한글 가정통신문 수정부터 엑셀 보고서, 공문·다국어·세특 점검, GitHub 웹페이지 배포까지 숨 가쁘게 달려왔습니다.</p>
+        <p>내일 교무실에서 거창한 것부터 하려 하지 마시고, <strong>기존 한글 문서 하나만 <code>.hwpx</code>로 저장해 클로드 코드에게 맡겨 보세요.</strong></p>
+        <p><em>마무리:</em> 이 웹 페이지 주소만 열어두시면 집 컴퓨터에서도 설치 가이드와 실습 ZIP을 언제든 다시 받으실 수 있습니다. 경청해 주셔서 감사합니다! 질문 받겠습니다.</p>
+      </aside>
+    </section>
 
-      <div class="nav-btns">
-        <button id="btnPrev" class="ctrl-btn" type="button">이전</button>
-        <button id="btnNext" class="ctrl-btn primary" type="button">다음</button>
-      </div>
+    <!-- Persistent Bottom Deck Footer -->
+    <footer class="ws-footer" aria-hidden="true">
+      <span id="wsFooterHint">← → 이동 · D 자료 받기 · S 발표자 창 · N 대본 · O 목차 · T 테마 · F 전체화면</span>
+      <span class="slide-number" data-current="1" data-total="16"></span>
     </footer>
+  </div>
 
-    <!-- Presenter Notes Drawer -->
-    <div id="drawerBackdrop" class="drawer-backdrop"></div>
-    <aside id="scriptDrawer" class="script-drawer" aria-label="강사 대본 및 진행 가이드">
-      <div class="drawer-head">
-        <h2 id="drawerSlideTitle">강사 대본</h2>
-        <button id="btnCloseDrawer" class="ctrl-btn" type="button">닫기</button>
+  <!-- Downloads Modal (D key or toolbar/slide buttons) -->
+  <div id="downloadsModal" class="workshop-modal" role="dialog" aria-modal="true" aria-label="연수 자료 다운로드">
+    <div class="wm-card">
+      <div class="wm-head">
+        <h2>연수 자료 &amp; 실습 파일 받기</h2>
+        <button id="btnCloseDownloads" class="wb-btn" type="button">닫기 (Esc)</button>
       </div>
-      <div id="drawerBody" class="drawer-body"></div>
-    </aside>
-
-    <!-- Slide Overview Modal -->
-    <div id="overviewModal" class="overview-modal" role="dialog" aria-modal="true" aria-label="전체 슬라이드 목차">
-      <div class="overview-card">
-        <div class="drawer-head">
-          <h2>전체 슬라이드 목차 (16장)</h2>
-          <button id="btnCloseOverview" class="ctrl-btn" type="button">닫기 (Esc)</button>
-        </div>
-        <div id="overviewGrid" class="overview-grid"></div>
-      </div>
-    </div>
-
-    <!-- Downloads Modal -->
-    <div id="downloadsModal" class="overview-modal" role="dialog" aria-modal="true" aria-label="연수 자료 다운로드">
-      <div class="overview-card" style="width:min(800px, 95vw);">
-        <div class="drawer-head">
-          <h2>연수 자료 &amp; 실습 파일 받기</h2>
-          <button id="btnCloseDownloads" class="ctrl-btn" type="button">닫기 (Esc)</button>
-        </div>
-        <div class="dl-modal-body">
-          <div class="dl-hero-box">
-            <div>
-              <div style="font-size:15px;font-weight:800;color:var(--ink);">실습폴더_선생님배포용.zip (추천 · 한 번에 받기)</div>
-              <div style="font-size:13px;color:var(--ink-2);margin-top:3px;">내려받은 뒤 <strong>바탕화면에 압축 해제</strong>하고 Claude Desktop → <code>Code</code> 탭에서 폴더를 여세요.</div>
-            </div>
-            <a class="action-btn primary" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">전체 ZIP 받기</a>
-          </div>
-
+      <div class="wm-body">
+        <div class="dl-hero-box">
           <div>
-            <div class="dl-section-label">웹 핸드아웃 &amp; 문서 자료</div>
-            <div class="dl-list">
-              <div class="dl-row" style="border-color:var(--accent-border);">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">선생님용 웹 실습 가이드</div>
-                  <div class="dl-row-sub">설치 안내 · 치트시트 · 프롬프트 복붙 · A4 인쇄</div>
-                </div>
-                <a class="dl-small-btn primary" href="./practice_guide.html" target="_blank" rel="noopener">새 창 열기</a>
+            <div style="font-size:15.5px;font-weight:800;color:var(--text-1);">실습폴더_선생님배포용.zip (추천 · 한 번에 받기)</div>
+            <div style="font-size:13px;color:var(--text-2);margin-top:3px;">내려받은 뒤 <strong>바탕화면에 압축 해제</strong>하고 Claude Desktop → <code>Code</code> 탭에서 폴더를 여세요.</div>
+          </div>
+          <a class="dl-pill-btn primary" style="height:36px;padding:0 15px;font-size:13.5px;" href="./실습폴더_선생님배포용.zip" download="실습폴더_선생님배포용.zip">전체 ZIP 받기</a>
+        </div>
+
+        <div>
+          <div class="dl-section-label">웹 핸드아웃 &amp; 문서 자료</div>
+          <div class="dl-list">
+            <div class="dl-row highlight">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">선생님용 웹 실습 가이드</div>
+                <div class="dl-row-sub">설치 안내 · 치트시트 · 프롬프트 복붙 · A4 인쇄</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">02_선생님용_설치가이드_및_치트시트.md</div>
-                  <div class="dl-row-sub">사전 설치 안내 &amp; 치트시트 원문</div>
-                </div>
-                <a class="dl-small-btn" href="./02_선생님용_설치가이드_및_치트시트.md" download>받기</a>
+              <a class="dl-pill-btn primary" href="./practice_guide.html" target="_blank" rel="noopener">새 창 열기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">02_선생님용_설치가이드_및_치트시트.md</div>
+                <div class="dl-row-sub">사전 설치 안내 &amp; 치트시트 원문</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">03_실습_프롬프트_키트.md</div>
-                  <div class="dl-row-sub">연수 및 교무실 문서 응용 프롬프트 모음</div>
-                </div>
-                <a class="dl-small-btn" href="./03_실습_프롬프트_키트.md" download>받기</a>
+              <a class="dl-pill-btn" href="./02_선생님용_설치가이드_및_치트시트.md" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">03_실습_프롬프트_키트.md</div>
+                <div class="dl-row-sub">연수 및 교무실 문서 응용 프롬프트 모음</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">01_커리큘럼_및_강사진행시나리오.md</div>
-                  <div class="dl-row-sub">60분 타임테이블 &amp; 강사 대본 원문</div>
-                </div>
-                <a class="dl-small-btn" href="./01_커리큘럼_및_강사진행시나리오.md" download>받기</a>
+              <a class="dl-pill-btn" href="./03_실습_프롬프트_키트.md" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">01_커리큘럼_및_강사진행시나리오.md</div>
+                <div class="dl-row-sub">60분 타임테이블 &amp; 강사 대본 원문</div>
               </div>
+              <a class="dl-pill-btn" href="./01_커리큘럼_및_강사진행시나리오.md" download>받기</a>
             </div>
           </div>
+        </div>
 
-          <div>
-            <div class="dl-section-label">개별 실습 파일 (학교 보안망에서 ZIP이 차단될 때)</div>
-            <div class="dl-list">
-              <div class="dl-row" style="border-color:var(--accent-border);">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">실습1_영서중_가정통신문_양식.hwpx</div>
-                  <div class="dl-row-sub">영서중학교 공식 가정통신문 한글 양식</div>
-                </div>
-                <a class="dl-small-btn primary" href="./실습폴더_선생님배포용/실습1_영서중_가정통신문_양식.hwpx" download>받기</a>
+        <div>
+          <div class="dl-section-label">개별 실습 파일 (학교 보안망에서 ZIP이 차단될 때)</div>
+          <div class="dl-list">
+            <div class="dl-row highlight">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">실습1_영서중_가정통신문_양식.hwpx</div>
+                <div class="dl-row-sub">영서중학교 공식 가정통신문 한글 양식</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">실습1_교무회의_거친메모.txt</div>
-                  <div class="dl-row-sub">현장체험학습 메모 (한글 수정·공문·문자용)</div>
-                </div>
-                <a class="dl-small-btn" href="./실습폴더_선생님배포용/실습1_교무회의_거친메모.txt" download>받기</a>
+              <a class="dl-pill-btn primary" href="./실습폴더_선생님배포용/실습1_영서중_가정통신문_양식.hwpx" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">실습1_교무회의_거친메모.txt</div>
+                <div class="dl-row-sub">현장체험학습 메모 (한글 수정·공문·문자용)</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">CLAUDE.md</div>
-                  <div class="dl-row-sub">영서중 문서·한글(.hwpx) 수정 규칙서</div>
-                </div>
-                <a class="dl-small-btn" href="./실습폴더_선생님배포용/CLAUDE.md" download>받기</a>
+              <a class="dl-pill-btn" href="./실습폴더_선생님배포용/실습1_교무회의_거친메모.txt" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">CLAUDE.md</div>
+                <div class="dl-row-sub">영서중 문서·한글(.hwpx) 수정 규칙서</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">실습2_수행평가_설문원자료.xlsx</div>
-                  <div class="dl-row-sub">3개 반 45명 가상 수행평가 엑셀</div>
-                </div>
-                <a class="dl-small-btn" href="./실습폴더_선생님배포용/실습2_수행평가_설문원자료.xlsx" download>받기</a>
+              <a class="dl-pill-btn" href="./실습폴더_선생님배포용/CLAUDE.md" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">실습2_수행평가_설문원자료.xlsx</div>
+                <div class="dl-row-sub">3개 반 45명 가상 수행평가 엑셀</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">실습2_수행평가_설문원자료.csv</div>
-                  <div class="dl-row-sub">Python 미설치 PC용 CSV (UTF-8 BOM)</div>
-                </div>
-                <a class="dl-small-btn" href="./실습폴더_선생님배포용/실습2_수행평가_설문원자료.csv" download>받기</a>
+              <a class="dl-pill-btn" href="./실습폴더_선생님배포용/실습2_수행평가_설문원자료.xlsx" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">실습2_수행평가_설문원자료.csv</div>
+                <div class="dl-row-sub">Python 미설치 PC용 CSV (UTF-8 BOM)</div>
               </div>
-              <div class="dl-row">
-                <div class="dl-row-meta">
-                  <div class="dl-row-name">실습3_학생관찰메모.csv</div>
-                  <div class="dl-row-sub">10명 관찰 기록 (세특·유의어 점검용)</div>
-                </div>
-                <a class="dl-small-btn" href="./실습폴더_선생님배포용/실습3_학생관찰메모.csv" download>받기</a>
+              <a class="dl-pill-btn" href="./실습폴더_선생님배포용/실습2_수행평가_설문원자료.csv" download>받기</a>
+            </div>
+            <div class="dl-row">
+              <div class="dl-row-meta">
+                <div class="dl-row-name">실습3_학생관찰메모.csv</div>
+                <div class="dl-row-sub">10명 관찰 기록 (세특·유의어 점검용)</div>
               </div>
+              <a class="dl-pill-btn" href="./실습폴더_선생님배포용/실습3_학생관찰메모.csv" download>받기</a>
             </div>
           </div>
+        </div>
 
-          <div class="share-url-bar">
-            <span style="font-weight:700;color:var(--ink);flex-shrink:0;">연수 주소</span>
-            <span id="shareUrlText" class="share-url-text"></span>
-            <button id="btnCopyShareUrl" type="button" class="dl-small-btn">주소 복사</button>
-          </div>
+        <div class="share-url-bar">
+          <span style="font-weight:800;color:var(--text-1);flex-shrink:0;">연수 주소</span>
+          <span id="shareUrlText" class="share-url-text"></span>
+          <button id="btnCopyShareUrl" type="button" class="dl-pill-btn">주소 복사</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Interactive Workshop Widgets (initialized before html-ppt overview cloning) -->
   <script>
     (function () {
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      const total = slides.length;
-      let current = 0;
+      const THEME_LABELS = {
+        'claude-editorial': '에디토리얼',
+        'corporate-clean': '네이비 공문',
+        'japanese-minimal': '페이퍼',
+        'minimal-white': '미니멀 화이트',
+        'tokyo-night': '다크 야간'
+      };
 
-      const presenterNotes = [
-        {
-          time: '00~02분 (Intro)',
-          script: '“선생님들 안녕하세요! 지난 안티그래비티 연수에서는 수업용 타이머나 룰렛 같은 교실 도구를 만들어 보셨는데요.\n오늘은 선생님들이 다들 갖고 계신 Claude 유료 계정으로 교무실에서 매일 하는 ‘문서 작업’을 줄이는 법에 집중해 보겠습니다.\n특히 우리 영서중학교 공식 한글(.hwpx) 가정통신문 양식을 AI가 직접 수정하는 실습부터 시작합니다.”',
-          tips: [
-            '표지의 [실습 패키지 받기] 버튼으로 아직 자료를 못 받으신 선생님께 즉시 다운로드를 안내하세요.',
-            '우측 60분 로드맵을 짚어 문서 중심 구성임을 미리 알립니다.'
-          ],
-          qa: 'Q. 코딩을 전혀 몰라도 되나요? → A. 영어 코드는 한 줄도 치지 않고 한국어로 문서 지시만 내립니다.'
-        },
-        {
-          time: '02~05분 (Intro)',
-          script: '“웹 클로드한테 가정통신문 써달라고 하면 채팅창에 글만 띄워줘서, 결국 내가 복사해 한글 표 서식 다시 맞추느라 시간을 다 쓰죠.\n클로드 코드는 내 컴퓨터 폴더에 직접 들어가 우리 학교 한글(.hwpx) 양식의 로고와 표는 그대로 둔 채 내용만 바꿔 새 한글 파일로 저장해 줍니다.”',
-          tips: [
-            '‘글만 띄워주는 상담사’ vs ‘내 폴더의 한글·엑셀 파일을 직접 고치는 교무실 조교’ 대비를 강조하세요.'
-          ],
-          qa: 'Q. 유료 계정이면 추가 결제가 필요한가요? → A. 기존 Pro/Max/Team 유료 계정에 포함되어 있습니다.'
-        },
-        {
-          time: '05~08분 (Intro)',
-          script: '“Claude Desktop 앱에서 상단 Code 탭을 누르고, 바탕화면에 압축 푼 실습폴더_선생님배포용을 선택해 주세요.\n오른쪽처럼 폴더 안에 우리 영서중 가정통신문 양식, 회의 메모, 수행평가 엑셀, 관찰 메모, 그리고 CLAUDE.md까지 6개 파일이 준비되어 있으면 바로 시작할 수 있습니다.”',
-          tips: [
-            '아직 ZIP을 못 받으신 분은 슬라이드의 [실습 폴더 ZIP 받기] 버튼을 눌러 바탕화면에 압축을 풀게 안내하세요.',
-            '8분 마일스톤: 설치가 안 된 PC는 바로 claude.ai 웹으로 전환 안내.'
-          ],
-          qa: 'Q. Windows에서 Git이 필요하다고 떠요. → A. 당일은 claude.ai 웹으로 보시고, 쉬는 시간에 Git for Windows를 설치하시면 됩니다.'
-        },
-        {
-          time: '08~11분 (Intro · 첫 명령)',
-          script: '“한글(.hwpx)과 엑셀(.xlsx) 파일을 다루려면 PC에 파이썬과 전용 라이브러리가 필요한데요. 예전엔 우리가 직접 사이트 가서 받고 명령어 치다 포기했죠?\n오늘은 설치도 클로드 코드한테 말로 시킵니다! 화면의 프롬프트 0을 복사해서 붙여넣고 Enter를 쳐보세요.\n이미 깔려 있으면 3초 만에 확인하고 통과하고, 없으면 파이썬과 한글용 python-hwpx, 엑셀용 openpyxl까지 한 번에 알아서 설치해 줍니다.”',
-          tips: [
-            '설치 도중 명령 허용(Allow) 또는 Windows 권한 창(예)이 뜨면 클릭하라고 안내하세요.',
-            '11분 마일스톤: 설치가 1~2분 더 걸리는 PC가 있어도 기다리지 말고, 백그라운드에서 도는 동안 다음 슬라이드(한글 .hwpx 원리) 설명으로 바로 넘어갑니다.'
-          ],
-          qa: 'Q. 설치가 끝나고 파이썬을 못 찾는다고 나오면요? → A. “방금 설치한 파이썬 전체 경로를 찾아서 실행해줘”라고 한마디만 치면 재시작 없이 바로 됩니다.'
-        },
-        {
-          time: '11~14분 (Part 1 · 한글 원리)',
-          script: '“교무실에서 가정통신문 쓸 때 백지에서 시작하는 분은 없죠. 다들 기존 양식을 열어 내용만 고치시잖아요.\n한글 파일은 구형 .hwp가 아니라 .hwpx로 저장돼 있으면 AI가 직접 열어 고칠 수 있습니다. 기존 .hwp도 한글에서 ‘다른 이름으로 저장 → HWPX 문서’로 3초면 바뀝니다.\n오른쪽이 우리 영서중 공식 양식입니다. 로고·교훈·표·하단 영서중학교장까지 100% 유지하면서 내용만 갈아끼워 보겠습니다.”',
-          tips: [
-            '오른쪽 영서중 공식 양식 이미지를 가리키며 “교표와 청렴 마크, 하단 공익제보센터까지 그대로 살아납니다”를 강조하세요.'
-          ],
-          qa: 'Q. 다른 공문이나 운영계획서 양식도 되나요? → A. 네, .hwpx로 저장된 모든 한글 양식에 동일하게 적용됩니다.'
-        },
-        {
-          time: '14~22분 (Part 1 · 체험 ①)',
-          script: '“자, 오늘의 하이라이트 체험 1번입니다! 프롬프트 복사 버튼을 눌러 Claude Code에 붙여넣고 Enter를 쳐보세요.\n실습1_영서중_가정통신문_양식.hwpx의 서식은 유지하면서, 거친 회의 메모 내용으로 새 한글 파일 결과_현장체험학습_가정통신문.hwpx를 만들어 줍니다.\n완료 메시지가 뜨면 폴더에서 더블클릭해 한글로 바로 열어보세요!”',
-          tips: [
-            '강사가 먼저 실행 후 한컴오피스(한글)에서 새 .hwpx가 깨짐 없이 열리는 장면을 보여준 뒤 전원 따라하기를 진행합니다.',
-            '한글 창을 열어둔 채 같은 파일명으로 덮어쓰면 파일 잠금 오류가 나므로 항상 새 이름 또는 창 닫기 습관을 알려주세요.'
-          ],
-          qa: 'Q. 한글에서 열었는데 아주 잘 열려요! 그런데 표 글자가 살짝 2쪽으로 넘어갔어요. → A. 바로 다음 슬라이드에서 말 한마디로 1쪽 안에 압축해 보겠습니다.'
-        },
-        {
-          time: '22~26분 (Part 1 · 티키타카)',
-          script: '“왼쪽 탭에서 변환 전·후를 비교해 보세요. 교무부 삼성드림클래스 안내가 2학년부 현장체험학습 안내로 깔끔하게 바뀌었죠.\n이제 방금 대화창에 이어서 오른쪽 수정 프롬프트 중 하나를 복사해 넣어 보세요. ‘1쪽 안에 맞게 줄여줘’, ‘멀미약 안내 추가해줘’처럼 말로 고치면 됩니다.”',
-          tips: [
-            '왼쪽 [변환 전] / [변환 후] 탭을 클릭해 비교 시연하세요.',
-            '26분 마일스톤 엄수: 수정은 1회만 체험하고 Part 2로 넘어갑니다.'
-          ],
-          qa: 'Q. 수정본 저장할 때 파일 접근 오류가 나요. → A. 한글 창을 닫거나 _v2.hwpx처럼 새 파일명으로 저장하라고 시키면 바로 해결됩니다.'
-        },
-        {
-          time: '26~29분 (Part 2 · 원자료)',
-          script: '“이제 후반전, 성적·설문 엑셀을 보고서 문서로 바꾸는 작업입니다.\n실습2_수행평가_설문원자료를 보면 학급에 2-1, 2반이 섞여 있고 35점처럼 글자가 붙은 칸, 빈칸·결시·미제출, 그리고 학생 주관식 45건이 들어 있습니다. 이걸 함수 없이 10초 만에 정리해 보겠습니다.”',
-          tips: [
-            '표에서 주황·빨강으로 강조된 현실 오타를 짚어 교무실 공감을 이끌어 내세요.'
-          ],
-          qa: 'Q. 주관식 설문이 200개여도 요약해 주나요? → A. 네, 수백 건도 핵심 주제별로 분류해 요약합니다.'
-        },
-        {
-          time: '29~37분 (Part 2 · 체험 ②)',
-          script: '“주제가 바뀌었으니 꼭 새 세션(+)을 열거나 /clear를 입력해 주세요. 이전 한글 작업과 안 섞이고 Pro 사용량도 아낍니다.\n프롬프트 2-A를 복사해 실행해 보시고, 만약 파이썬이 없다는 오류가 뜨면 바로 2-B(CSV 전용) 탭을 복사해 실행하시면 100% 성공합니다.”',
-          tips: [
-            '강사 PC에서 2-A 실행으로 정리 파일 + A4 리포트 동시 생성을 시연합니다.',
-            'Python 미설치 교사 PC는 즉시 2-B로 안내해 막힘없이 진행하세요.'
-          ],
-          qa: 'Q. 파이썬이 안 깔려 있다고 나와요. → A. 2-B(CSV 전용) 프롬프트를 쓰면 별도 설치 없이 바로 완성됩니다.'
-        },
-        {
-          time: '37~41분 (Part 2 · 결과 확인)',
-          script: '“폴더에 생긴 결과_수행평가_분석리포트.html을 열어보세요.\n45명 전체 평균 80.4점, 3반 최고 82.8점, 재응시 필요 5명 명단, 주관식 3대 주제 요약까지 한눈에 나옵니다. Ctrl+P를 누르면 교과 협의회·결재 보고서로 바로 A4 인쇄됩니다.”',
-          tips: [
-            '실제 인쇄 미리보기(Ctrl+P)를 5초만 띄워 보여주면 보고서 완성도에 대한 만족도가 크게 올라갑니다.'
-          ],
-          qa: 'Q. 그래프만 한글 보고서에 붙일 수 있나요? → A. 화면 캡처하거나 PDF 저장 후 바로 활용하시면 됩니다.'
-        },
-        {
-          time: '41~46분 (Part 3 · 시연 A)',
-          script: '“41분부터는 속도감 있게 라이브 시연으로 보여드리겠습니다. 프롬프트는 웹 핸드아웃에 다 들어 있으니 눈으로 흐름을 익혀 두세요.\n아까 한글 가정통신문 만들 때 썼던 똑같은 회의 메모로, 내부 결재 공문 기안문 + e알리미 문자 + 다문화 가정용 한·영·베트남어 안내문 3개 파일을 한꺼번에 뽑아보겠습니다.”',
-          tips: [
-            '파일 3개가 폴더에 동시에 생성되는 장면을 강조해 웹 챗봇과의 차이를 각인시키세요.'
-          ],
-          qa: 'Q. 공문 기안문도 학교 .hwpx 공문 양식에 넣을 수 있나요? → A. 네, Part 1과 완전히 같은 방식으로 공문 .hwpx 양식에 바로 채울 수 있습니다.'
-        },
-        {
-          time: '46~50분 (Part 3 · 시연 B)',
-          script: '“학기말 세특·행발 작성 시 가장 유용한 활용법입니다. 10명 관찰 메모를 통째로 읽혀 나이스 명사형 초안을 뽑고, 교외 경시대회 수상·학원·TOEFL 점수 같은 기재 유의어를 자동으로 걸러내 순화해 줍니다.\n슬라이드 탭을 눌러보면 원문의 유의어가 빨갛게 표시되고 바이트 수까지 계산된 걸 볼 수 있습니다.”',
-          tips: [
-            '슬라이드의 [이서연], [정도윤], [윤지우] 탭을 차례로 눌러 유의어 검출·순화 예시를 보여주세요.'
-          ],
-          qa: 'Q. 바이트 수가 나이스와 똑같나요? → A. 한글 3바이트 기준 추정치이므로 최종 입력 시 나이스에서 한 번만 확인하시면 됩니다.'
-        },
-        {
-          time: '50~53분 (Part 3 · CLAUDE.md)',
-          script: '“선생님들, 오늘 실습 프롬프트가 딱 한두 문장밖에 안 됐는데도 로고 안 깨지고, 원본 안 덮어쓰고, A4 인쇄까지 딱 맞게 나와서 신기하셨죠?\n비밀이 바로 폴더 안 CLAUDE.md 파일입니다. 세부 규칙을 여기에 한 번만 넣어두면 선생님은 평소 말하듯 짧게 한 줄만 시키셔도 완벽하게 처리합니다.”',
-          tips: [
-            '‘짧게 말해도 잘 알아듣는 이유 = CLAUDE.md’로 연결하면 초보 선생님의 프롬프트 작성 부담이 확 줄어듭니다.'
-          ],
-          qa: 'Q. CLAUDE.md를 제가 직접 코딩하듯 써야 하나요? → A. 아니요! “나는 영서중 수학 교사야. CLAUDE.md를 내 업무에 맞게 고쳐줘”라고 말로 시키면 됩니다.'
-        },
-        {
-          time: '53~56분 (Part 3 · 시연 C)',
-          script: '“마지막 시연은 선생님들이 가장 신기해하시는 기능입니다. 방금 만든 다국어 가정통신문이나 수업 자료 HTML을 파일로 첨부하지 않고, 내 GitHub 계정에 연동해 무료 웹페이지 주소로 바로 공개하는 방법입니다.\nGit 명령어는 몰라도 됩니다. 1단계 프롬프트로 GitHub 로그인을 한 번만 연결해 두면, 2단계 프롬프트 한 줄로 저장소 생성부터 웹 주소 발급까지 끝납니다.\n사실 지금 선생님들이 보고 자료를 내려받고 계신 이 연수 사이트 자체도 똑같은 방식으로 GitHub Pages에 올려둔 것입니다!”',
-          tips: [
-            '현재 브라우저 주소창의 github.io 주소를 직접 가리키며 “이 페이지가 바로 그 결과물입니다”라고 연결하면 설득력이 극대화됩니다.',
-            '수정할 때도 “내용 고쳐서 다시 올려줘”라고 말하면 기존 URL을 바꿀 필요 없이 자동 업데이트된다는 점을 짚어주세요.'
-          ],
-          qa: 'Q. GitHub Pages 웹 호스팅에 비용이 드나요? → A. 공개(Public) 저장소 기준 100% 무료이며, 안내문·학습지·학급 공지 페이지 배포에 제한 없이 쓸 수 있습니다.'
-        },
-        {
-          time: '56~58분 (Outro · 응용 4종)',
-          script: '“가정통신문과 보고서 외에도 내일 바로 써보실 수 있는 응용 4가지를 담아 두었습니다.\n수행평가 활동지+루브릭 A4 인쇄 세트, 작년 운영계획서(.hwpx) 올해 일정으로 갈아끼우기, /plan으로 복잡한 폴더 정리하기, 개별 상담 피드백 카드까지 전부 복사해서 괄호 안만 바꿔 쓰시면 됩니다.”',
-          tips: [
-            '관심 있어 하시는 부서 업무(운영계획서 .hwpx 갱신 등)를 하나 짚어주며 실전 적용 의욕을 높이세요.'
-          ],
-          qa: 'Q. 이 프롬프트들도 핸드아웃에 들어 있나요? → A. 네, 상단 [자료 받기 (D)]의 웹 핸드아웃과 프롬프트 키트 파일에 모두 들어 있습니다.'
-        },
-        {
-          time: '58~60분 (Outro · 마무리)',
-          script: '“1시간 동안 우리 학교 한글 가정통신문 수정부터 엑셀 보고서, 공문·다국어·세특 점검까지 숨 가쁘게 달려왔습니다.\n내일 교무실에서 거창한 것부터 하려 하지 마시고, 기존 한글 문서 하나만 .hwpx로 저장해 클로드 코드에게 맡겨 보세요. 경청해 주셔서 감사합니다! 편하게 질문해 주세요.”',
-          tips: [
-            '남은 2분 개별 질의응답 진행 및 이 웹 페이지 주소 재공유 안내.'
-          ],
-          qa: 'Q. 집 컴퓨터에서도 이어서 써볼 수 있나요? → A. 이 웹 페이지 주소만 열면 설치 가이드와 실습 ZIP을 언제든 다시 받으실 수 있습니다.'
-        }
-      ];
-
-      // Navigation
-      const sectionBadge = document.getElementById('sectionBadge');
-      const slideCounter = document.getElementById('slideCounter');
-      const progressFill = document.getElementById('progressFill');
-      const btnPrev = document.getElementById('btnPrev');
-      const btnNext = document.getElementById('btnNext');
-      const drawerSlideTitle = document.getElementById('drawerSlideTitle');
-      const drawerBody = document.getElementById('drawerBody');
-
-      function renderSlide(idx) {
-        current = Math.max(0, Math.min(total - 1, idx));
-        slides.forEach((s, i) => s.classList.toggle('active', i === current));
-        const active = slides[current];
-        sectionBadge.textContent = active.dataset.section || '';
-        slideCounter.textContent = `${current + 1} / ${total}`;
-        progressFill.style.width = `${((current + 1) / total) * 100}%`;
-        btnPrev.disabled = current === 0;
-        btnNext.disabled = current === total - 1;
-        btnPrev.style.opacity = current === 0 ? '0.45' : '1';
-        btnNext.style.opacity = current === total - 1 ? '0.45' : '1';
-        renderNotes(current);
-        updateOverviewHighlight();
-      }
-
-      function renderNotes(idx) {
-        const note = presenterNotes[idx];
-        const title = slides[idx].dataset.title || '';
-        drawerSlideTitle.textContent = `[${idx + 1}/${total}] ${title}`;
-        drawerBody.innerHTML = `
-          <div class="note-block">
-            <h4>배정 시간</h4>
-            <p style="font-weight:700;font-variant-numeric:tabular-nums;">${note.time}</p>
-          </div>
-          <div class="note-block">
-            <h4>추천 강사 멘트</h4>
-            <div class="note-quote">${note.script}</div>
-          </div>
-          <div class="note-block">
-            <h4>진행 포인트</h4>
-            <ul>${note.tips.map(t => `<li>${t}</li>`).join('')}</ul>
-          </div>
-          <div class="note-block">
-            <h4>예상 Q&amp;A</h4>
-            <p>${note.qa}</p>
-          </div>
-        `;
-      }
-
-      btnPrev.addEventListener('click', () => renderSlide(current - 1));
-      btnNext.addEventListener('click', () => renderSlide(current + 1));
-
-      document.getElementById('progressTrack').addEventListener('click', (e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        renderSlide(Math.min(total - 1, Math.floor(ratio * total)));
-      });
-
-      // Script Drawer
-      const scriptDrawer = document.getElementById('scriptDrawer');
-      const drawerBackdrop = document.getElementById('drawerBackdrop');
-      const btnScript = document.getElementById('btnScript');
-      const btnCloseDrawer = document.getElementById('btnCloseDrawer');
-
-      function setDrawer(open) {
-        scriptDrawer.classList.toggle('open', open);
-        drawerBackdrop.classList.toggle('open', open);
-        btnScript.classList.toggle('active', open);
-      }
-
-      btnScript.addEventListener('click', () => setDrawer(!scriptDrawer.classList.contains('open')));
-      btnCloseDrawer.addEventListener('click', () => setDrawer(false));
-      drawerBackdrop.addEventListener('click', () => setDrawer(false));
-
-      // Overview Modal
-      const overviewModal = document.getElementById('overviewModal');
-      const overviewGrid = document.getElementById('overviewGrid');
-      const btnOverview = document.getElementById('btnOverview');
-      const btnCloseOverview = document.getElementById('btnCloseOverview');
-
-      slides.forEach((s, i) => {
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.className = 'overview-item';
-        item.innerHTML = `<div class="overview-num">${String(i + 1).padStart(2, '0')} · ${s.dataset.section} (${s.dataset.time})</div><div class="overview-title">${s.dataset.title}</div>`;
-        item.addEventListener('click', () => { renderSlide(i); overviewModal.classList.remove('open'); });
-        overviewGrid.appendChild(item);
-      });
-
-      function updateOverviewHighlight() {
-        overviewGrid.querySelectorAll('.overview-item').forEach((el, i) => el.classList.toggle('current', i === current));
-      }
-
-      btnOverview.addEventListener('click', () => overviewModal.classList.toggle('open'));
-      btnCloseOverview.addEventListener('click', () => overviewModal.classList.remove('open'));
-      overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) overviewModal.classList.remove('open'); });
-
-      // Downloads Modal
-      const downloadsModal = document.getElementById('downloadsModal');
-      const btnDownloads = document.getElementById('btnDownloads');
-      const btnCloseDownloads = document.getElementById('btnCloseDownloads');
-      const shareUrlText = document.getElementById('shareUrlText');
-      const btnCopyShareUrl = document.getElementById('btnCopyShareUrl');
-
-      function openDownloadsModal(open) {
-        if (open) {
-          overviewModal.classList.remove('open');
-          shareUrlText.textContent = window.location.href;
-        }
-        downloadsModal.classList.toggle('open', open);
-      }
-
-      btnDownloads.addEventListener('click', () => openDownloadsModal(!downloadsModal.classList.contains('open')));
-      btnCloseDownloads.addEventListener('click', () => openDownloadsModal(false));
-      downloadsModal.addEventListener('click', (e) => { if (e.target === downloadsModal) openDownloadsModal(false); });
-      document.querySelectorAll('[data-open-downloads]').forEach((btn) => btn.addEventListener('click', () => openDownloadsModal(true)));
-
-      // Fullscreen
-      const btnFullscreen = document.getElementById('btnFullscreen');
-      function toggleFullscreen() {
-        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-        else document.exitFullscreen?.().catch(() => {});
-      }
-      btnFullscreen.addEventListener('click', toggleFullscreen);
-
-      // Keyboard Shortcuts
-      document.addEventListener('keydown', (e) => {
-        const tag = (e.target && e.target.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-        if (e.key === 'Escape') {
-          overviewModal.classList.remove('open');
-          openDownloadsModal(false);
-          setDrawer(false);
-          return;
-        }
-        if (overviewModal.classList.contains('open') || downloadsModal.classList.contains('open')) {
-          if (e.key === 'd' || e.key === 'D') openDownloadsModal(!downloadsModal.classList.contains('open'));
-          return;
-        }
-
-        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); renderSlide(current + 1); }
-        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); renderSlide(current - 1); }
-        else if (e.key === 'Home') renderSlide(0);
-        else if (e.key === 'End') renderSlide(total - 1);
-        else if (e.key === 'd' || e.key === 'D') openDownloadsModal(true);
-        else if (e.key === 'n' || e.key === 'N') setDrawer(!scriptDrawer.classList.contains('open'));
-        else if (e.key === 'g' || e.key === 'G') overviewModal.classList.toggle('open');
-        else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
-      });
-
-      // 60-minute Elapsed Timer
-      let elapsedSec = 0;
-      let timerInterval = null;
-      const elapsedEl = document.getElementById('elapsedTime');
-      const btnTimerToggle = document.getElementById('btnTimerToggle');
-      const btnTimerReset = document.getElementById('btnTimerReset');
-
-      function updateElapsedDisplay() {
-        const m = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
-        const s = String(elapsedSec % 60).padStart(2, '0');
-        elapsedEl.textContent = `${m}:${s}`;
-        elapsedEl.classList.toggle('over-50', elapsedSec >= 3000 && elapsedSec < 3600);
-        elapsedEl.classList.toggle('over-60', elapsedSec >= 3600);
-      }
-
-      btnTimerToggle.addEventListener('click', () => {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btnTimerToggle.textContent = '재개'; }
-        else { timerInterval = setInterval(() => { elapsedSec += 1; updateElapsedDisplay(); }, 1000); btnTimerToggle.textContent = '일시정지'; }
-      });
-
-      btnTimerReset.addEventListener('click', () => {
-        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
-        elapsedSec = 0; updateElapsedDisplay(); btnTimerToggle.textContent = '시작';
-      });
-
-      // Copy utility
+      /* 1. Copy helper with offline/file:// fallback */
       function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
         return new Promise((resolve, reject) => {
           const ta = document.createElement('textarea');
-          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); resolve(); } catch (err) { reject(err); } finally { document.body.removeChild(ta); }
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); resolve(); }
+          catch (err) { reject(err); }
+          finally { document.body.removeChild(ta); }
         });
       }
-
-      btnCopyShareUrl.addEventListener('click', () => {
-        const orig = btnCopyShareUrl.textContent;
-        copyText(window.location.href).then(() => {
-          btnCopyShareUrl.textContent = '복사 완료';
-          setTimeout(() => { btnCopyShareUrl.textContent = orig; }, 1600);
-        });
-      });
 
       document.querySelectorAll('.copy-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1714,23 +1123,24 @@
           const text = el.value !== undefined ? el.value : el.textContent;
           const orig = btn.textContent;
           copyText(text.trim()).then(() => {
-            btn.textContent = '복사 완료'; btn.classList.add('copied');
+            btn.textContent = '복사 완료';
+            btn.classList.add('copied');
             setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1600);
           });
         });
       });
 
-      // Generic Prompt Tabs (Slide 8)
+      /* 2. Generic Prompt Tabs (Slides 9, 14) */
       document.querySelectorAll('.tab-btn[data-tab-group]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const group = btn.dataset.tabGroup;
           const target = btn.dataset.tab;
-          document.querySelectorAll(`.tab-btn[data-tab-group="${group}"]`).forEach(b => b.classList.toggle('active', b === btn));
-          document.querySelectorAll(`.tab-pane[data-pane-group="${group}"]`).forEach(p => p.classList.toggle('active', p.id === target));
+          document.querySelectorAll('.tab-btn[data-tab-group="' + group + '"]').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-pane[data-pane-group="' + group + '"]').forEach(p => p.classList.toggle('active', p.id === target));
         });
       });
 
-      // Slide 6 Before/After HWPX Comparison
+      /* 3. Slide 7: Before / After HWPX Comparison */
       const hwpxDiffData = {
         before: {
           dept: '교무부 ☎ 02)856-9568',
@@ -1759,21 +1169,18 @@
       const hwpxDiffBox = document.getElementById('hwpxDiffBox');
       function renderHwpxDiff(mode) {
         const d = hwpxDiffData[mode];
-        hwpxDiffBox.innerHTML = `
-          <div class="diff-doc-header">
-            <span>영서 통신 (교훈 · 교표 로고 · 청렴 마크)</span>
-            <span style="color:${d.changed ? 'var(--accent)' : 'var(--ink-2)'};">${d.dept}</span>
-          </div>
-          <div class="diff-doc-title ${d.changed ? 'changed' : ''}">${d.title}</div>
-          <table class="data-table" style="font-size:12.5px;">
-            <tbody>
-              ${d.rows.map(r => `<tr><td style="width:54px;font-weight:700;background:var(--surface-subtle);">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
-            </tbody>
-          </table>
-          <div style="text-align:center;font-size:12px;font-weight:700;color:var(--ink-2);padding-top:4px;border-top:1px dashed var(--line-strong);">${d.footer}</div>
-        `;
+        if (!hwpxDiffBox || !d) return;
+        hwpxDiffBox.innerHTML =
+          '<div class="diff-doc-header">' +
+            '<span>영서 통신 (교훈 · 교표 로고 · 청렴 마크)</span>' +
+            '<span style="color:' + (d.changed ? 'var(--accent)' : 'var(--text-2)') + ';">' + d.dept + '</span>' +
+          '</div>' +
+          '<div class="diff-doc-title ' + (d.changed ? 'changed' : '') + '">' + d.title + '</div>' +
+          '<table class="ws-table compact"><tbody>' +
+            d.rows.map(r => '<tr><td style="width:74px;font-weight:800;background:var(--surface-2);">' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('') +
+          '</tbody></table>' +
+          '<div style="text-align:center;font-size:16.5px;font-weight:700;color:var(--text-2);padding-top:8px;border-top:1.5px dashed var(--border-strong);">' + d.footer + '</div>';
       }
-
       document.querySelectorAll('[data-hwpx-diff]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-hwpx-diff]').forEach(b => b.classList.toggle('active', b === btn));
@@ -1782,7 +1189,7 @@
       });
       renderHwpxDiff('after');
 
-      // Slide 11 NEIS Forbidden Word Inspector
+      /* 4. Slide 12: NEIS Forbidden Word Inspector */
       const neisData = {
         s02: {
           code: '20102 이서연 · 수학(과세특)',
@@ -1813,26 +1220,25 @@
       const neisPreview = document.getElementById('neisPreview');
       function renderNeis(key) {
         const item = neisData[key];
+        if (!neisPreview || !item) return;
         const bytes = calcNeisBytes(item.draft);
-        neisPreview.innerHTML = `
-          <div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:13.5px;">${item.code} · 원본 관찰 메모</strong>
-              <span class="badge-danger">유의어 검출</span>
-            </div>
-            <div class="panel-subtle" style="font-size:13px;line-height:1.58;">${item.rawHtml}</div>
-            <div style="font-size:12px;color:var(--danger);font-weight:700;margin-top:5px;">경고 사유: ${item.reason}</div>
-          </div>
-          <div style="padding-top:10px;border-top:1px solid var(--line);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-              <strong style="font-size:13.5px;">순화된 나이스 초안</strong>
-              <span class="badge-safe">${item.draft.length}자 · 약 ${bytes}바이트</span>
-            </div>
-            <div class="panel-subtle" style="background:var(--safe-soft);border-color:#B7DEC8;font-size:13px;line-height:1.58;">${item.draft}</div>
-          </div>
-        `;
+        neisPreview.innerHTML =
+          '<div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+              '<strong style="font-size:19px;">' + item.code + ' · 원본 관찰 메모</strong>' +
+              '<span class="badge-bad">유의어 검출</span>' +
+            '</div>' +
+            '<div class="ws-card-soft" style="font-size:18.5px;line-height:1.6;padding:16px 18px;">' + item.rawHtml + '</div>' +
+            '<div style="font-size:17px;color:var(--bad);font-weight:700;margin-top:8px;">경고 사유: ' + item.reason + '</div>' +
+          '</div>' +
+          '<div style="padding-top:14px;border-top:1px solid var(--border);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
+              '<strong style="font-size:19px;">순화된 나이스 초안</strong>' +
+              '<span class="badge-good">' + item.draft.length + '자 · 약 ' + bytes + '바이트</span>' +
+            '</div>' +
+            '<div class="ws-card-soft" style="background:var(--good-soft);border-color:var(--good-border);font-size:18.5px;line-height:1.6;padding:16px 18px;">' + item.draft + '</div>' +
+          '</div>';
       }
-
       document.querySelectorAll('[data-neis]').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-neis]').forEach(b => b.classList.toggle('active', b === btn));
@@ -1841,8 +1247,84 @@
       });
       renderNeis('s02');
 
-      renderSlide(0);
+      /* 5. Downloads Modal (D key & buttons) */
+      const downloadsModal = document.getElementById('downloadsModal');
+      const shareUrlText = document.getElementById('shareUrlText');
+      const btnCopyShareUrl = document.getElementById('btnCopyShareUrl');
+
+      function setDownloadsOpen(open) {
+        if (open) {
+          shareUrlText.textContent = window.location.href.split('#')[0];
+          if (window.htmlPpt) window.htmlPpt.toggleOverview(false);
+        }
+        downloadsModal.classList.toggle('open', open);
+        document.body.setAttribute('data-modal-open', open ? 'true' : 'false');
+      }
+
+      document.getElementById('wbDownloads').addEventListener('click', () => setDownloadsOpen(!downloadsModal.classList.contains('open')));
+      document.getElementById('btnCloseDownloads').addEventListener('click', () => setDownloadsOpen(false));
+      downloadsModal.addEventListener('click', (e) => { if (e.target === downloadsModal) setDownloadsOpen(false); });
+      document.querySelectorAll('[data-open-downloads]').forEach(btn => btn.addEventListener('click', () => setDownloadsOpen(true)));
+
+      btnCopyShareUrl.addEventListener('click', () => {
+        const orig = btnCopyShareUrl.textContent;
+        copyText(window.location.href.split('#')[0]).then(() => {
+          btnCopyShareUrl.textContent = '복사 완료';
+          setTimeout(() => { btnCopyShareUrl.textContent = orig; }, 1600);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'd' || e.key === 'D') {
+          e.preventDefault();
+          setDownloadsOpen(!downloadsModal.classList.contains('open'));
+        } else if (e.key === 'Escape' && downloadsModal.classList.contains('open')) {
+          setDownloadsOpen(false);
+        }
+      });
+
+      /* 6. Floating Toolbar ↔ html-ppt runtime bridge */
+      const wbPrev = document.getElementById('wbPrev');
+      const wbNext = document.getElementById('wbNext');
+      const wbCounter = document.getElementById('wbCounter');
+      const wbOverview = document.getElementById('wbOverview');
+      const wbPresenter = document.getElementById('wbPresenter');
+      const wbNotes = document.getElementById('wbNotes');
+      const wbTheme = document.getElementById('wbTheme');
+      const wbThemeName = document.getElementById('wbThemeName');
+      const wbFullscreen = document.getElementById('wbFullscreen');
+      const wsSectionPill = document.getElementById('wsSectionPill');
+      const wsTimeTag = document.getElementById('wsTimeTag');
+
+      wbPrev.addEventListener('click', () => window.htmlPpt && window.htmlPpt.prev());
+      wbNext.addEventListener('click', () => window.htmlPpt && window.htmlPpt.next());
+      wbOverview.addEventListener('click', () => window.htmlPpt && window.htmlPpt.toggleOverview());
+      wbPresenter.addEventListener('click', () => window.htmlPpt && window.htmlPpt.openPresenter());
+      wbNotes.addEventListener('click', () => window.htmlPpt && window.htmlPpt.toggleNotes());
+      wbTheme.addEventListener('click', () => window.htmlPpt && window.htmlPpt.cycleTheme());
+      wbFullscreen.addEventListener('click', () => window.htmlPpt && window.htmlPpt.fullscreen());
+
+      window.addEventListener('html-ppt:slidechange', (e) => {
+        const d = e.detail;
+        wbCounter.textContent = (d.idx + 1) + ' / ' + d.total;
+        wbPrev.disabled = d.idx === 0;
+        wbNext.disabled = d.idx === d.total - 1;
+        wsSectionPill.textContent = d.section || '';
+        wsTimeTag.textContent = d.time || '';
+      });
+
+      window.addEventListener('html-ppt:themechange', (e) => {
+        wbThemeName.textContent = THEME_LABELS[e.detail.name] || e.detail.name;
+      });
+
+      window.addEventListener('html-ppt:notestoggle', (e) => {
+        wbNotes.classList.toggle('active', !!e.detail.open);
+      });
     })();
   </script>
+  <script src="./assets/html-ppt/runtime.js"></script>
 </body>
 </html>
