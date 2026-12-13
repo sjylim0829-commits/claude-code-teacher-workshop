@@ -11,11 +11,11 @@
 
 ## 3. 파이썬(Python) 환경 자동 점검 및 설치
 - 파이썬 점검·설치를 요청받거나 `.hwpx`/`.xlsx` 작업에 파이썬이 필요할 때 먼저 `python`, `py`, 또는 Windows 기본 경로(`%LOCALAPPDATA%\Programs\Python\Python3*\python.exe`)에서 존재 여부를 확인합니다.
-- 파이썬이 없으면 Windows는 `winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements` (macOS는 `brew install python`)로 설치하고 `pip install openpyxl`까지 마칩니다.
-- 설치 직후 현재 창 `PATH`가 미반영되어도 설치된 `python.exe` 전체 경로를 찾아 버전과 `openpyxl` 동작을 바로 확인합니다.
+- 파이썬이 없으면 Windows는 `winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements` (macOS는 `brew install python`)로 설치하고, 한글·엑셀 전용 라이브러리 `pip install -U python-hwpx openpyxl`까지 마칩니다.
+- 설치 직후 현재 창 `PATH`가 미반영되어도 설치된 `python.exe` 전체 경로를 찾아 버전과 `python-hwpx`, `openpyxl` 동작을 바로 확인합니다.
 
 ## 4. 한글(`.hwpx`) 양식 수정 원칙
-- `.hwpx` 파일은 표준 ZIP + XML(`Contents/section0.xml`) 구조입니다.
+- `.hwpx` 파일은 설치된 `python-hwpx` 라이브러리 또는 표준 ZIP + XML(`Contents/section0.xml`) 방식으로 처리합니다.
 - 기존 `.hwpx` 양식의 **학교 교표 로고(`BinData/`), 교훈, 상단 헤더, 표 테두리, 스타일(`Contents/header.xml`), 하단 학교장·공익제보센터 영역은 그대로 유지**하면서 본문·표 텍스트(`<hp:t>`), 담당 부서, 날짜만 새 내용으로 교체합니다.
 - 기존 행사 관련 문구와 이전 링크는 남기지 않고 깨끗이 교체합니다.
 - 새 `.hwpx` 저장 시 반드시 **`mimetype` 파일을 첫 항목·무압축(`ZIP_STORED`)**으로 저장하고, 나머지는 `ZIP_DEFLATED`로 압축하며 `Preview/PrvText.txt`도 새 내용으로 갱신합니다.
